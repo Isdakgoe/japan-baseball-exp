@@ -1,0 +1,839 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Japan Baseball Experience — Feel Japanese Baseball From the Inside</title>
+  <meta name="description" content="Insider baseball experiences across Japan: pro games, high school baseball, sandlot play, gear shops and glove-making workshops. Guided by a local who lives the game.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Spline+Sans:wght@400;500;600&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap" rel="stylesheet">
+
+  <style>
+    /* カラー・基本トークンの定義（野球＝紺×生成り×ボールの赤） */
+    :root {
+      --ink: #0e1f3a;          /* 紺（メイン） */
+      --ink-soft: #2a3d5e;     /* 紺の弱め */
+      --paper: #f3ead8;        /* 生成り（背景） */
+      --paper-2: #fbf6ea;      /* カード背景 */
+      --red: #c8102e;          /* ボールの赤ステッチ */
+      --gold: #b8893b;         /* 革・ゴールド差し色 */
+      --text: #1b2330;         /* 本文 */
+      --muted: #5a6473;        /* 補助テキスト */
+      --line: #d8cbb0;         /* 罫線 */
+      --maxw: 1080px;
+      --hero-w: 600px;         /* ヒーローの見出しと本文の共有横幅 */
+      --r: 14px;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      font-family: "Spline Sans", "Zen Kaku Gothic New", system-ui, sans-serif;
+      color: var(--text);
+      line-height: 1.7;
+      background-color: var(--paper);
+      /* 紙のような微かなテクスチャ（軽量なグラデのみで表現） */
+      background-image:
+        radial-gradient(circle at 18% 12%, rgba(184,137,59,.06), transparent 45%),
+        radial-gradient(circle at 82% 78%, rgba(14,31,58,.05), transparent 50%);
+      overflow-x: hidden;
+    }
+
+    /* 日本語表示時は日本語フォントを優先 */
+    html[lang="ja"] body {
+      font-family: "Zen Kaku Gothic New", "Spline Sans", system-ui, sans-serif;
+    }
+
+    img { max-width: 100%; display: block; }
+
+    .wrap { width: 100%; max-width: var(--maxw); margin: 0 auto; padding: 0 22px; }
+
+    /* 言語による出し分け（不要言語は非表示） */
+    [data-en], [data-ja], [data-it] { display: none; }
+    html[lang="en"] [data-en] { display: revert; }
+    html[lang="ja"] [data-ja] { display: revert; }
+    html[lang="it"] [data-it] { display: revert; }
+
+    /* バージョン情報バー（規約に基づき最上部に常設） */
+    .version-bar {
+      background: #0a1730;
+      color: #c7d2e4;
+      font-size: 12px;
+      letter-spacing: .02em;
+      padding: 7px 14px;
+      text-align: center;
+    }
+
+    /* ヘッダー／言語切替 */
+    .topbar {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(243,234,216,.86);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--line);
+    }
+    .topbar .wrap {
+      display: flex; align-items: center; justify-content: space-between;
+      height: 60px;
+    }
+    .brand {
+      font-family: "Anton", sans-serif;
+      font-size: 20px; letter-spacing: .04em;
+      color: var(--ink); text-transform: uppercase; text-decoration: none;
+    }
+    .brand span { color: var(--red); }
+    .lang-toggle {
+      display: inline-flex; border: 1.5px solid var(--ink);
+      border-radius: 999px; overflow: hidden; font-size: 13px; font-weight: 600;
+    }
+    .lang-toggle button {
+      border: 0; background: transparent; color: var(--ink);
+      padding: 7px 14px; cursor: pointer; font: inherit;
+    }
+    .lang-toggle button.active { background: var(--ink); color: var(--paper); }
+
+    /* ステッチ風の区切り線（赤い破線＝ボールの縫い目モチーフ） */
+    .stitch {
+      height: 0; border: 0; border-top: 2px dashed var(--red);
+      opacity: .65; margin: 0;
+    }
+
+    /* ヒーロー */
+    .hero {
+      position: relative; color: var(--paper);
+      background:
+        linear-gradient(180deg, rgba(8,18,40,.78), rgba(8,18,40,.92)),
+        radial-gradient(circle at 70% 20%, #1c3056, #0a1730 70%);
+      padding: 50px 0 54px;
+      overflow: hidden;
+    }
+    /* 背景に大きなボールの縫い目（SVGをCSSで配置・装飾用） */
+    .hero::after {
+      content: ""; position: absolute; right: -120px; top: -60px;
+      width: 420px; height: 420px; border-radius: 50%;
+      border: 3px dashed rgba(200,16,46,.35);
+      opacity: .5;
+    }
+    .hero .eyebrow {
+      display: inline-block; font-weight: 600; letter-spacing: .18em;
+      text-transform: uppercase; font-size: 13px; color: var(--gold);
+      border: 1px solid rgba(184,137,59,.5); padding: 5px 12px; border-radius: 999px;
+      margin-bottom: 16px;
+    }
+    .hero h1 {
+      font-family: "Anton", "Zen Kaku Gothic New", sans-serif;
+      font-weight: 400; line-height: 1.02;
+      font-size: clamp(38px, 8vw, 78px);
+      letter-spacing: .01em; margin: 0 0 16px;
+      text-transform: uppercase; max-width: var(--hero-w);
+    }
+    html[lang="ja"] .hero h1 { letter-spacing: .02em; line-height: 1.18; }
+    .hero h1 .accent { color: var(--red); }
+    .hero p.lead {
+      font-size: clamp(16px, 2.4vw, 20px); max-width: var(--hero-w);
+      color: #d8e0ee; margin: 0 0 24px;
+    }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 14px; }
+    .btn {
+      display: inline-block; text-decoration: none; font-weight: 600;
+      padding: 14px 26px; border-radius: 999px; font-size: 16px;
+      transition: transform .15s ease, box-shadow .15s ease;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primary { background: var(--red); color: #fff; box-shadow: 0 8px 22px rgba(200,16,46,.35); }
+    .btn-ghost { background: transparent; color: var(--paper); border: 1.5px solid rgba(255,255,255,.5); }
+
+    /* セクション共通 */
+    section.block { padding: 44px 0; }
+    .section-head { max-width: 720px; margin-bottom: 24px; }
+    .kicker {
+      font-weight: 700; letter-spacing: .14em; text-transform: uppercase;
+      font-size: 13px; color: var(--red); margin: 0 0 10px;
+    }
+    .section-head h2 {
+      font-family: "Anton", "Zen Kaku Gothic New", sans-serif; font-weight: 400;
+      font-size: clamp(28px, 5vw, 44px); color: var(--ink); margin: 0 0 14px;
+      line-height: 1.1; text-transform: uppercase; letter-spacing: .01em;
+    }
+    html[lang="ja"] .section-head h2 { letter-spacing: .02em; line-height: 1.25; }
+    .section-head p { color: var(--muted); font-size: 17px; margin: 0; }
+
+    .alt { background: var(--paper-2); }
+
+    /* 課題→解決（before/after） */
+    .solve-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+    .panel { border-radius: var(--r); padding: 26px; }
+    .panel h3 { margin: 0 0 16px; font-size: 18px; }
+    .panel.problem { background: #fff3f2; border: 1px solid #f3cfca; }
+    .panel.problem h3 { color: var(--red); }
+    .panel.value { background: #eef6ee; border: 1px solid #cfe3cf; }
+    .panel.value h3 { color: #1f6b3a; }
+    .panel ul { list-style: none; margin: 0; padding: 0; }
+    .panel li { padding: 10px 0 10px 30px; position: relative; border-bottom: 1px dashed var(--line); }
+    .panel li:last-child { border-bottom: 0; }
+    .panel.problem li::before { content: "✕"; position: absolute; left: 0; color: var(--red); font-weight: 700; }
+    .panel.value li::before { content: "✓"; position: absolute; left: 0; color: #1f6b3a; font-weight: 700; }
+
+    /* 体験カード（6種） */
+    .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .card {
+      background: var(--paper-2); border: 1px solid var(--line);
+      border-radius: var(--r); padding: 20px 20px; position: relative; overflow: hidden;
+      transition: transform .18s ease, box-shadow .18s ease;
+    }
+    .card:hover { transform: translateY(-4px); box-shadow: 0 14px 30px rgba(14,31,58,.12); }
+    /* 番号を左、右側にタグ（1行目）＋タイトル（2行目） */
+    .card-head { display: grid; grid-template-columns: auto 1fr; gap: 12px; align-items: center; }
+    .card .num {
+      font-family: "Anton", sans-serif; font-size: 34px; color: var(--line);
+      line-height: 1;
+    }
+    .card .tag { display: block; font-size: 12px; font-weight: 700; letter-spacing: .08em; color: var(--gold); text-transform: uppercase; }
+    .card h3 { margin: 2px 0 0; font-size: 18px; color: var(--ink); text-transform: uppercase; letter-spacing: .01em; line-height: 1.15; }
+    html[lang="ja"] .card h3 { text-transform: none; }
+    .card p { margin: 10px 0 0; font-size: 14px; color: var(--muted); }
+
+    /* プラン */
+    .plan {
+      background: var(--paper-2); border: 1px solid var(--line);
+      border-left: 5px solid var(--red); border-radius: var(--r);
+      padding: 22px; margin-bottom: 16px;
+    }
+    .plan h3 { margin: 0 0 4px; color: var(--ink); font-size: 20px; }
+    .plan .summary { color: var(--muted); margin: 0 0 14px; font-size: 15px; }
+    /* 画像（正方形・左）＋タイムライン（右） */
+    .plan-grid { display: grid; grid-template-columns: 200px 1fr; gap: 22px; align-items: start; }
+    .plan-media {
+      aspect-ratio: 1 / 1; border-radius: 10px; overflow: hidden;
+      border: 2px dashed var(--line); background: rgba(255,255,255,.5);
+      display: grid; place-items: center; color: var(--muted);
+      font-size: 13px; text-align: center; padding: 10px;
+    }
+    .plan-media img { width: 100%; height: 100%; object-fit: cover; }
+    .timeline { list-style: none; margin: 0; padding: 0; }
+    .timeline li {
+      display: grid; grid-template-columns: 64px 1fr; gap: 14px;
+      padding: 6px 0; align-items: start;
+    }
+    .timeline .t { font-weight: 700; color: var(--red); font-variant-numeric: tabular-nums; }
+
+    /* ナビゲーター（常に横並び。3名以上は右スワイプのカルーセル） */
+    .nav-lead { max-width: 760px; margin: 0 0 16px; font-size: 17px; }
+    .nav-creds { margin: 0 0 22px; padding-left: 18px; }
+    .nav-creds li { margin-bottom: 6px; }
+    .navigators {
+      display: flex; gap: 16px; overflow-x: auto;
+      scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch;
+      padding-bottom: 10px; scrollbar-width: thin;
+    }
+    .nav-person {
+      flex: 0 0 calc(50% - 8px); max-width: 340px; scroll-snap-align: start;
+      background: var(--ink); color: #e7edf6; border-radius: var(--r); padding: 20px;
+    }
+    /* 正方形の顔写真スロット（あとから差し替え可能） */
+    .nav-photo {
+      aspect-ratio: 1 / 1; border-radius: 10px; overflow: hidden;
+      border: 2px dashed rgba(255,255,255,.3); background: rgba(255,255,255,.05);
+      display: grid; place-items: center; color: #93a3bd; font-size: 13px;
+      text-align: center; padding: 10px; margin-bottom: 14px;
+    }
+    .nav-photo img { width: 100%; height: 100%; object-fit: cover; }
+    .nav-person h3 { margin: 0 0 4px; font-size: 20px; color: #fff; }
+    .nav-person .role { color: var(--gold); font-weight: 600; margin: 0; font-size: 14px; }
+
+    /* 画像プレースホルダ（差し込み用） */
+    .ph {
+      border: 2px dashed var(--line); border-radius: var(--r);
+      background: rgba(255,255,255,.4); color: var(--muted);
+      padding: 28px 20px; text-align: center; font-size: 14px; font-weight: 600;
+      margin: 16px 0 0;
+    }
+
+    /* お問い合わせ／SNS */
+    .contact { background: var(--ink); color: var(--paper); text-align: center; }
+    .contact h2 { color: #fff; }
+    .contact .section-head { margin: 0 auto 34px; }
+    .contact .section-head p { color: #c7d2e4; }
+    .sns {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px;
+      max-width: 720px; margin: 0 auto;
+    }
+    .sns a {
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 16px; border-radius: 12px; color: #fff; text-decoration: none;
+      font-weight: 700; font-size: 15px; transition: transform .15s ease;
+    }
+    .sns a:hover { transform: translateY(-3px); }
+    .sns .whatsapp { background: #25d366; }
+    .sns .instagram { background: linear-gradient(45deg, #f09433, #dc2743, #bc1888); }
+    .sns .facebook { background: #1877f2; }
+    .sns .email { background: #5a6473; }
+
+    footer {
+      background: #0a1730; color: #8aa; text-align: center;
+      padding: 26px; font-size: 13px;
+    }
+
+    /* 最重要CTAを画面右下に常時表示（スクロール位置に依らず常に見える） */
+    .fab-cta {
+      position: fixed; right: 18px; bottom: 18px; z-index: 60;
+      background: var(--red); color: #fff; text-decoration: none; font-weight: 700;
+      padding: 14px 22px; border-radius: 999px; font-size: 15px;
+      box-shadow: 0 10px 26px rgba(200,16,46,.45);
+      transition: transform .15s ease;
+    }
+    .fab-cta:hover { transform: translateY(-2px); }
+
+    /* レスポンシブ（タブレット〜スマホ／Galaxy Z Fold想定） */
+    @media (max-width: 860px) {
+      .cards { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 560px) {
+      .hero { padding: 38px 0 42px; }
+      section.block { padding: 32px 0; }
+      .section-head { margin-bottom: 18px; }
+      .solve-grid { grid-template-columns: 1fr; }
+      .cards { grid-template-columns: 1fr; }
+      .sns { grid-template-columns: 1fr 1fr; }
+      .timeline li { grid-template-columns: 56px 1fr; }
+      /* プランの画像はタイムラインの上に（小さめにして縦スクロールを抑制） */
+      .plan-grid { grid-template-columns: 120px 1fr; gap: 14px; }
+      .fab-cta { right: 14px; bottom: 14px; padding: 12px 18px; font-size: 14px; }
+      /* 3言語ボタンを収めるためヘッダーを軽く圧縮 */
+      .brand { font-size: 16px; letter-spacing: .02em; }
+      .lang-toggle button { padding: 6px 9px; font-size: 12px; }
+    }
+
+    /* ページ読み込み時の控えめな立ち上がり演出 */
+    @keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+    .hero .eyebrow, .hero h1, .hero p.lead, .hero .cta-row { animation: rise .6s ease both; }
+    .hero h1 { animation-delay: .08s; }
+    .hero p.lead { animation-delay: .16s; }
+    .hero .cta-row { animation-delay: .24s; }
+  </style>
+</head>
+<body>
+
+  <!-- 規約：更新情報を最上部に常設 -->
+  <div class="version-bar" id="versionBar"></div>
+
+  <header class="topbar">
+    <div class="wrap">
+      <a href="#top" class="brand">JAPAN <span>BASEBALL</span> EXP.</a>
+      <div class="lang-toggle" role="group" aria-label="Language">
+        <button type="button" data-lang="en" onclick="setLang('en')">EN</button>
+        <button type="button" data-lang="ja" onclick="setLang('ja')">日本語</button>
+        <button type="button" data-lang="it" onclick="setLang('it')">IT</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <!-- ヒーロー -->
+    <section class="hero">
+      <div class="wrap">
+        <span class="eyebrow" data-t="hero_eyebrow"></span>
+        <h1 data-html="hero_title"></h1>
+        <p class="lead" data-t="hero_lead"></p>
+        <div class="cta-row">
+          <a href="#contact" class="btn btn-primary" data-t="hero_cta1"></a>
+          <a href="#experiences" class="btn btn-ghost" data-t="hero_cta2"></a>
+        </div>
+      </div>
+    </section>
+
+    <hr class="stitch">
+
+    <!-- コンセプト -->
+    <section class="block">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="kicker" data-t="concept_kicker"></p>
+          <h2 data-t="concept_title"></h2>
+          <p data-t="concept_body"></p>
+        </div>
+        <div class="ph" data-t="ph_concept"></div>
+      </div>
+    </section>
+
+    <!-- 課題 → 解決 -->
+    <section class="block alt">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="kicker" data-t="solve_kicker"></p>
+          <h2 data-t="solve_title"></h2>
+        </div>
+        <div class="solve-grid">
+          <div class="panel problem">
+            <h3 data-t="problem_head"></h3>
+            <ul data-list="problems"></ul>
+          </div>
+          <div class="panel value">
+            <h3 data-t="value_head"></h3>
+            <ul data-list="values"></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 体験メニュー（6種） -->
+    <section class="block" id="experiences">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="kicker" data-t="exp_kicker"></p>
+          <h2 data-t="exp_title"></h2>
+          <p data-t="exp_sub"></p>
+        </div>
+        <div class="cards" data-list="experiences"></div>
+      </div>
+    </section>
+
+    <!-- 1日プラン例 -->
+    <section class="block alt">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="kicker" data-t="plan_kicker"></p>
+          <h2 data-t="plan_title"></h2>
+        </div>
+        <div data-list="plans"></div>
+        <div class="ph" data-t="ph_plan"></div>
+      </div>
+    </section>
+
+    <!-- ナビゲーター紹介（2名） -->
+    <section class="block">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="kicker" data-t="nav_kicker"></p>
+          <h2 data-t="nav_title"></h2>
+        </div>
+        <p class="nav-lead" data-t="nav_closing"></p>
+        <ul class="nav-creds" data-list="nav_points"></ul>
+        <div class="navigators" data-list="navigators"></div>
+      </div>
+    </section>
+
+    <!-- お問い合わせ／SNS -->
+    <section class="block contact" id="contact">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="kicker" data-t="contact_kicker"></p>
+          <h2 data-t="contact_title"></h2>
+          <p data-t="contact_body"></p>
+        </div>
+        <div class="sns">
+          <a class="whatsapp" href="https://wa.me/0000000000" target="_blank" rel="noopener">WhatsApp</a>
+          <a class="instagram" href="https://instagram.com/your_account" target="_blank" rel="noopener">Instagram</a>
+          <a class="facebook" href="https://facebook.com/your_page" target="_blank" rel="noopener">Facebook</a>
+          <a class="email" href="mailto:your-email@example.com">Email</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <a href="#contact" class="fab-cta" data-t="hero_cta1"></a>
+
+  <footer>
+    <p>&copy; 2026 Japan Baseball Experience. All Rights Reserved.</p>
+  </footer>
+
+  <script>
+    /*
+      コンテンツ定義（インライン版 content.json）
+      本文の文言・体験・プランはすべてここに集約。更新はこの一箇所のみで完結する。
+      外部JSON化せず内包しているのは、ローカルの file:// 起動時に fetch がCORSで失敗するのを避け、
+      Windows環境でのダブルクリック動作確認を最優先するため。
+    */
+    const CONTENT = {
+      en: {
+        version: "## Version-7 — 20260604 171000 更新 - イタリア語版を追加し、English/日本語/Italianoの3言語切替に対応",
+        hero_eyebrow: "Inbound baseball experiences in Japan",
+        hero_title: 'FEEL JAPANESE <span class="accent">BASEBALL</span> FROM THE INSIDE',
+        hero_lead: "Stadiums, sandlots, and the craft behind the game. A local who lives Japanese baseball guides you past the language barrier and straight into the real thing.",
+        hero_cta1: "Plan my experience",
+        hero_cta2: "See the experiences",
+        concept_kicker: "Concept",
+        concept_title: "Not MLB. Something all its own.",
+        concept_body: "Japanese baseball evolved its own culture: electric stadium chants, the passion of high school players, and master craftsmen shaping gloves and bats by hand. No worrying about language or hard-to-book tickets — your navigator handles it all so you can simply feel the game.",
+        ph_concept: "[ Add a concept image here — e.g. a roaring stadium crowd ]",
+        solve_kicker: "Why us",
+        solve_title: "We turn the walls into a smooth ride.",
+        problem_head: "Walls inbound fans hit",
+        value_head: "What you get with us",
+        exp_kicker: "Experiences",
+        exp_title: "Six ways to live the game",
+        exp_sub: "Mix and match any of these into a fully custom day.",
+        plan_kicker: "Sample days",
+        plan_title: "Example one-day plans",
+        plan_img_label: "[ Square image — upload later ]",
+        ph_plan: "[ Add photos of the experience — games, shops, workshops ]",
+        nav_kicker: "Your navigator",
+        nav_title: "Guided by a true insider",
+        nav_closing: "From pro-level data analysis to the local sandlot, I'll take you one step deeper into Japanese baseball than anyone else can.",
+        ph_nav: "[ Add your profile photo ]",
+        contact_kicker: "Get in touch",
+        contact_title: "Let's plan your custom trip",
+        contact_body: "Tell me your dates and what you'd love to experience, and I'll build a fully tailored plan. Reach out on whichever channel you prefer — in English, Japanese or Italian.",
+        problems: [
+          "No English pages, and it's hard to tell official sites from fakes.",
+          "Unlike MLB there's no single league-wide ticket portal, so buying by schedule or opponent is tough.",
+          "Getting to the stadium through complex transit is confusing.",
+          "Worried about rain refunds and back-up plans if a game is called off.",
+          "Unsure about Japan's unique cheering rules and stadium etiquette."
+        ],
+        values: [
+          "Confirmed booking through official routes — seat selection fully handled.",
+          "In-person attend from start to finish, so you move seamlessly.",
+          "Real community: connect with local fans and sandlot players.",
+          "Clear back-up plans for rain or cancellations.",
+          "We brief you on chants and etiquette so you fit right in."
+        ],
+        experiences: [
+          { tag: "NPB", title: "Pro Baseball", body: "Trumpet chants, packed stands and legendary ballpark food — the full stadium experience." },
+          { tag: "Corporate", title: "Corporate / Amateur Baseball", body: "Feel the heat of company-league baseball, a uniquely Japanese stage for elite amateurs." },
+          { tag: "High school", title: "High School Baseball", body: "The roots of Japan's player development — Koshien and regional qualifiers with brass-band cheering." },
+          { tag: "Sandlot", title: "Join a Sandlot Game", body: "Suit up as a guest with a local team, play together and connect with everyday players." },
+          { tag: "Gear", title: "Gear Shop Tour", body: "Visit famous specialty shops, see custom orders and the craft behind the gear." },
+          { tag: "Workshop", title: "Glove-Making Workshop", body: "Watch master craftsmen at work and get support ordering your own original glove." }
+        ],
+        plans: [
+          {
+            title: "1. Pro Baseball & Ballpark Food",
+            summary: "Perfect for a first NPB game — from picking up goods to roaring in the cheer section.",
+            img: "",
+            steps: [
+              { t: "14:00", d: "Meet at the station, head to the ballpark." },
+              { t: "14:30", d: "Limited-edition goods and ballpark gourmet around the stadium." },
+              { t: "18:00", d: "Game time — feel the trumpet chants in the cheer section." },
+              { t: "21:30", d: "Game ends, wrap up on site." }
+            ]
+          },
+          {
+            title: "2. High School Baseball & Gear Shops",
+            summary: "Japan's development culture plus its world-class gear shops, all in one day.",
+            img: "",
+            steps: [
+              { t: "09:00", d: "Meet at a central station, head to the venue." },
+              { t: "10:00", d: "High school (or corporate) game with brass-band cheering." },
+              { t: "14:00", d: "Attend to a famous gear shop; see custom glove & bat craft." },
+              { t: "17:00", d: "Try a high-spec batting center with the latest tracking tech." },
+              { t: "18:30", d: "Wrap up on site." }
+            ]
+          },
+          {
+            title: "3. Players Only — Sandlot Game & Glove Workshop",
+            summary: "For those who want to play. Guest with a local team, then dive into the craft.",
+            img: "",
+            steps: [
+              { t: "08:30", d: "Meet, head to the ground." },
+              { t: "09:30", d: "Guest with a local sandlot team — play and mingle." },
+              { t: "13:00", d: "Lunch at a local diner or izakaya." },
+              { t: "15:00", d: "Glove-maker's workshop; support ordering your original glove." },
+              { t: "18:00", d: "Optional post-game izakaya gathering, then wrap up." }
+            ]
+          }
+        ],
+        nav_points: [
+          "Pro baseball analyst (NPB): conditioning, injury prevention and strength specialist.",
+          "Sports data scientist: hands-on Statcast and tracking-data analysis with on-field feedback.",
+          "Athlete: national-team experience at world and continental championships.",
+          "Business: building sports data platforms and supporting international sports exchange."
+        ],
+        navigators: [
+          { name: "2YOSHIO", role: "[ Role / specialty — edit here ]", photo: "" },
+          { name: "GOE", role: "[ Role / specialty — edit here ]", photo: "" }
+        ]
+      },
+      ja: {
+        version: "## Version-7 — 20260604 171000 更新 - イタリア語版を追加し、English/日本語/Italianoの3言語切替に対応",
+        hero_eyebrow: "日本の野球を体感するインバウンド体験",
+        hero_title: '日本の<span class="accent">野球</span>を、内側から。',
+        hero_lead: "スタジアム、草野球、そして道具を生む職人技。日本の野球を愛するナビゲーターが、言葉の壁を越えて「本物」へお連れします。",
+        hero_cta1: "体験を相談する",
+        hero_cta2: "体験メニューを見る",
+        concept_kicker: "コンセプト",
+        concept_title: "MLBとは違う、独自の野球文化。",
+        concept_body: "熱狂的な応援、高校球児の情熱、グラブやバットを手で仕上げる職人技。言葉の壁やチケット手配の難しさを気にすることなく、現地を知り尽くしたナビゲーターが、あなたに最適な特別な野球体験を提供します。",
+        ph_concept: "【ここにコンセプトイメージ画像（球場の熱狂など）を追加】",
+        solve_kicker: "選ばれる理由",
+        solve_title: "「壁」を、シームレスな体験に変えます。",
+        problem_head: "訪日野球ファンが直面する壁",
+        value_head: "当サービスで得られること",
+        exp_kicker: "体験メニュー",
+        exp_title: "野球を味わう6つの方法",
+        exp_sub: "これらを自由に組み合わせ、完全オーダーメイドの1日を。",
+        plan_kicker: "プラン例",
+        plan_title: "1日プランの例",
+        plan_img_label: "【正方形画像をあとから設置】",
+        ph_plan: "【ここにプランの様子（観戦・ショップ等）の画像を追加】",
+        nav_kicker: "ナビゲーター",
+        nav_title: "現場を知る本物が案内します",
+        nav_closing: "プロのデータ解析から草野球の現場まで。他では絶対に味わえない、一歩踏み込んだ日本の野球文化へお連れします。",
+        ph_nav: "【ここにプロフィール写真を追加】",
+        contact_kicker: "お問い合わせ",
+        contact_title: "オーダーメイドの旅を計画します",
+        contact_body: "ご希望の日程と体験したい内容に合わせて、完全オーダーメイドの旅を計画します。お好みの媒体から、日本語・英語・イタリア語でお気軽にご連絡ください。",
+        problems: [
+          "英語ページがなく、公式と偽物の区別が分からない。",
+          "MLBのようなリーグ共通の購入ページがなく、日程・対戦相手に合わせた購入が難しい。",
+          "球場までのアクセスや複雑な交通インフラの移動が分からない。",
+          "雨天時の払い戻しや、中止時の代替プランが不安。",
+          "独自の応援ルールやスタジアムのマナーが不安。"
+        ],
+        values: [
+          "公式ルートでの確実な手配と、座席の選定まで完全サポート。",
+          "現地まで同行アテンドし、迷わずシームレスに移動。",
+          "現地の野球ファンや草野球プレイヤーと繋がるコミュニティ体験。",
+          "雨天・中止時も明確な代替プランをご用意。",
+          "応援やマナーを事前にご案内し、自然に溶け込めます。"
+        ],
+        experiences: [
+          { tag: "NPB", title: "プロ野球（NPB）観戦", body: "トランペット応援、満員のスタンド、名物グルメ。スタジアムを丸ごと満喫。" },
+          { tag: "社会人", title: "社会人野球観戦", body: "日本ならではのトップアマの舞台。社会人野球の熱気を体感。" },
+          { tag: "高校", title: "高校野球観戦", body: "日本の育成文化の原点。甲子園や地方予選をブラスバンド応援とともに。" },
+          { tag: "草野球", title: "草野球にゲスト参戦", body: "地元チームに助っ人参加。一緒にプレーし、現地プレイヤーと交流。" },
+          { tag: "専門店", title: "野球専門店巡り", body: "有名ショップを巡り、オーダー文化と道具を生む職人技に触れる。" },
+          { tag: "工房", title: "グラブ工房見学", body: "職人の手仕事を間近で見学。オリジナルグラブのオーダーもサポート。" }
+        ],
+        plans: [
+          {
+            title: "1. プロ野球熱狂＆スタジアムグルメ満喫プラン",
+            summary: "初めての日本のプロ野球に。グッズ選びから応援席での熱狂まで網羅した王道コース。",
+            img: "",
+            steps: [
+              { t: "14:00", d: "駅に集合、球場へ移動。" },
+              { t: "14:30", d: "球場周辺で限定グッズ購入、球場グルメの調達。" },
+              { t: "18:00", d: "試合観戦。応援席でトランペット応援を体感。" },
+              { t: "21:30", d: "試合終了、現地解散。" }
+            ]
+          },
+          {
+            title: "2. 伝統の高校野球観戦＆野球専門店巡りプラン",
+            summary: "育成文化の原点である高校野球と、世界に誇るギアショップを1日で巡る欲張りコース。",
+            img: "",
+            steps: [
+              { t: "09:00", d: "都内主要駅に集合、球場へ移動。" },
+              { t: "10:00", d: "高校（または社会人）野球観戦。ブラスバンド応援を体感。" },
+              { t: "14:00", d: "有名野球専門店へアテンド。グラブ・バットのオーダー見学。" },
+              { t: "17:00", d: "最新トラッキング設備のバッティングセンター体験。" },
+              { t: "18:30", d: "現地解散。" }
+            ]
+          },
+          {
+            title: "3. 現役プレーヤー限定！草野球参戦＆グラブ工房見学プラン",
+            summary: "自分でプレーしたい方へ。草野球に助っ人参加し、その後は職人の技に触れるコアなコース。",
+            img: "",
+            steps: [
+              { t: "08:30", d: "集合、グラウンドへ移動。" },
+              { t: "09:30", d: "草野球チームにゲスト参戦。試合・交流。" },
+              { t: "13:00", d: "昼食（ローカルな定食屋や居酒屋ランチ）。" },
+              { t: "15:00", d: "グラブ職人の工房見学。オリジナルグラブのオーダーサポート。" },
+              { t: "18:00", d: "希望者は懇親会（居酒屋文化体験）へご案内、終了後解散。" }
+            ]
+          }
+        ],
+        nav_points: [
+          "プロ野球アナリスト（NPB）：コンディショニング・怪我予防・身体強化の専門家。",
+          "スポーツデータサイエンティスト：Statcastや各種トラッキングデータの解析と現場フィードバックを実践。",
+          "アスリート：日本代表として世界大会・アジア大会への出場経験。",
+          "ビジネス運営：スポーツデータプラットフォームの開発、国際的なスポーツ交流支援。"
+        ],
+        navigators: [
+          { name: "2YOSHIO", role: "【肩書き・専門をここに記載】", photo: "" },
+          { name: "GOE", role: "【肩書き・専門をここに記載】", photo: "" }
+        ]
+      },
+      it: {
+        version: "## Version-7 — 20260604 171000 更新 - イタリア語版を追加し、English/日本語/Italianoの3言語切替に対応",
+        hero_eyebrow: "Esperienze di baseball in Giappone per i visitatori",
+        hero_title: 'VIVI IL <span class="accent">BASEBALL</span> GIAPPONESE DA DENTRO',
+        hero_lead: "Stadi, campi di quartiere e l'artigianato dietro al gioco. Un esperto del posto che vive il baseball giapponese ti guida oltre la barriera linguistica, dritto nel cuore del gioco.",
+        hero_cta1: "Organizza la mia esperienza",
+        hero_cta2: "Scopri le esperienze",
+        concept_kicker: "Concept",
+        concept_title: "Non è la MLB. È un mondo a sé.",
+        concept_body: "Il baseball giapponese ha sviluppato una cultura tutta sua: cori elettrizzanti negli stadi, la passione dei giocatori delle scuole superiori e maestri artigiani che modellano guantoni e mazze a mano. Niente pensieri sulla lingua o sui biglietti difficili da prenotare: il tuo navigatore si occupa di tutto, così tu puoi semplicemente vivere il gioco.",
+        ph_concept: "[ Inserisci qui un'immagine concept — es. la folla in delirio allo stadio ]",
+        solve_kicker: "Perché noi",
+        solve_title: "Trasformiamo gli ostacoli in un percorso senza intoppi.",
+        problem_head: "Gli ostacoli che incontrano i visitatori",
+        value_head: "Cosa ottieni con noi",
+        exp_kicker: "Esperienze",
+        exp_title: "Sei modi per vivere il gioco",
+        exp_sub: "Combinale come vuoi in una giornata su misura.",
+        plan_kicker: "Giornate tipo",
+        plan_title: "Esempi di programmi giornalieri",
+        plan_img_label: "[ Immagine quadrata — da caricare ]",
+        ph_plan: "[ Aggiungi qui le foto dell'esperienza — partite, negozi, laboratori ]",
+        nav_kicker: "I tuoi navigatori",
+        nav_title: "Guidato da veri esperti del posto",
+        nav_closing: "Dall'analisi dati di livello professionistico fino ai campi di quartiere, ti porteremo un passo più dentro al baseball giapponese come nessun altro.",
+        ph_nav: "[ Aggiungi la foto profilo ]",
+        contact_kicker: "Contattaci",
+        contact_title: "Pianifichiamo il tuo viaggio su misura",
+        contact_body: "Dimmi le tue date e cosa ti piacerebbe vivere: creerò un programma completamente su misura. Scrivici sul canale che preferisci — in italiano, inglese o giapponese.",
+        problems: [
+          "Niente pagine in inglese ed è difficile distinguere i siti ufficiali da quelli falsi.",
+          "A differenza della MLB non esiste un portale biglietti unico per tutta la lega, quindi comprare in base al calendario o all'avversario è complicato.",
+          "Raggiungere lo stadio con una rete di trasporti complessa è disorientante.",
+          "Preoccupati per i rimborsi in caso di pioggia e per i piani alternativi se la partita viene annullata.",
+          "Incerti sulle regole di tifo e sull'etichetta degli stadi giapponesi."
+        ],
+        values: [
+          "Prenotazione confermata tramite canali ufficiali — scelta dei posti inclusa.",
+          "Accompagnamento di persona dall'inizio alla fine, per muoverti senza intoppi.",
+          "Comunità vera: in contatto con tifosi locali e giocatori amatoriali.",
+          "Piani alternativi chiari in caso di pioggia o annullamenti.",
+          "Ti spieghiamo cori ed etichetta, così ti integri subito."
+        ],
+        experiences: [
+          { tag: "NPB", title: "Baseball Pro", body: "Cori con le trombe, tribune gremite e il leggendario cibo da stadio: l'esperienza completa." },
+          { tag: "Aziendale", title: "Baseball Aziendale", body: "Vivi l'intensità del baseball delle leghe aziendali, un palcoscenico tutto giapponese per i migliori dilettanti." },
+          { tag: "Liceale", title: "Baseball Liceale", body: "Le radici del vivaio giapponese: il Koshien e le qualificazioni regionali con il tifo delle bande musicali." },
+          { tag: "Amatoriale", title: "Gioca una Partita Amatoriale", body: "Scendi in campo come ospite di una squadra locale, gioca e fai amicizia con i giocatori di tutti i giorni." },
+          { tag: "Attrezzatura", title: "Tour dei Negozi", body: "Visita i negozi specializzati più famosi, scopri gli ordini su misura e l'artigianato dietro all'attrezzatura." },
+          { tag: "Laboratorio", title: "Laboratorio del Guantone", body: "Osserva i maestri artigiani al lavoro e ricevi assistenza per ordinare il tuo guantone originale." }
+        ],
+        plans: [
+          {
+            title: "1. Baseball Pro & Cibo da Stadio",
+            summary: "Perfetto per la prima partita NPB: dal ritiro del merchandising al tifo in curva.",
+            img: "",
+            steps: [
+              { t: "14:00", d: "Ritrovo in stazione, partenza verso lo stadio." },
+              { t: "14:30", d: "Gadget in edizione limitata e specialità gastronomiche intorno allo stadio." },
+              { t: "18:00", d: "Inizio partita: vivi i cori con le trombe nella zona del tifo." },
+              { t: "21:30", d: "Fine partita, conclusione sul posto." }
+            ]
+          },
+          {
+            title: "2. Baseball Liceale & Negozi di Attrezzatura",
+            summary: "La cultura del vivaio giapponese e i negozi di attrezzatura di livello mondiale, in un solo giorno.",
+            img: "",
+            steps: [
+              { t: "09:00", d: "Ritrovo in una stazione centrale, partenza verso la sede." },
+              { t: "10:00", d: "Partita liceale (o aziendale) con il tifo delle bande musicali." },
+              { t: "14:00", d: "Visita a un celebre negozio di attrezzatura; lavorazione su misura di guantoni e mazze." },
+              { t: "17:00", d: "Prova un batting center di alto livello con le ultime tecnologie di tracciamento." },
+              { t: "18:30", d: "Conclusione sul posto." }
+            ]
+          },
+          {
+            title: "3. Solo Giocatori — Partita Amatoriale & Laboratorio del Guantone",
+            summary: "Per chi vuole giocare. Ospite di una squadra locale, poi immersione nell'artigianato.",
+            img: "",
+            steps: [
+              { t: "08:30", d: "Ritrovo, partenza verso il campo." },
+              { t: "09:30", d: "Ospite di una squadra amatoriale locale: gioca e socializza." },
+              { t: "13:00", d: "Pranzo in una trattoria locale o izakaya." },
+              { t: "15:00", d: "Laboratorio dell'artigiano; assistenza per ordinare il tuo guantone originale." },
+              { t: "18:00", d: "Ritrovo facoltativo in izakaya dopo la partita, poi conclusione." }
+            ]
+          }
+        ],
+        nav_points: [
+          "Analista di baseball professionistico (NPB): specialista in preparazione, prevenzione infortuni e potenziamento.",
+          "Data scientist sportivo: analisi pratica di Statcast e dati di tracciamento con riscontri sul campo.",
+          "Atleta: esperienza in nazionale a campionati mondiali e continentali.",
+          "Business: sviluppo di piattaforme di dati sportivi e supporto agli scambi sportivi internazionali."
+        ],
+        navigators: [
+          { name: "2YOSHIO", role: "[ Ruolo / specialità — modifica qui ]", photo: "" },
+          { name: "GOE", role: "[ Ruolo / specialità — modifica qui ]", photo: "" }
+        ]
+      }
+    };
+
+    /* 体験カードのテンプレート描画（番号の右にタグ＝1行目／タイトル＝2行目） */
+    function renderExperiences(list) {
+      return list.map((e, i) =>
+        '<div class="card">' +
+          '<div class="card-head">' +
+            '<div class="num">' + String(i + 1).padStart(2, "0") + '</div>' +
+            '<div>' +
+              '<span class="tag">' + e.tag + '</span>' +
+              '<h3>' + e.title + '</h3>' +
+            '</div>' +
+          '</div>' +
+          '<p>' + e.body + '</p>' +
+        '</div>'
+      ).join("");
+    }
+
+    /* プランのテンプレート描画（タイトル・概要は全幅、その下に画像＝左・タイムライン＝右） */
+    function renderPlans(list, imgLabel) {
+      return list.map(p =>
+        '<div class="plan">' +
+          '<h3>' + p.title + '</h3>' +
+          '<p class="summary">' + p.summary + '</p>' +
+          '<div class="plan-grid">' +
+            '<div class="plan-media">' +
+              (p.img ? '<img src="' + p.img + '" alt="">' : imgLabel) +
+            '</div>' +
+            '<ul class="timeline">' +
+              p.steps.map(s => '<li><span class="t">' + s.t + '</span><span>' + s.d + '</span></li>').join("") +
+            '</ul>' +
+          '</div>' +
+        '</div>'
+      ).join("");
+    }
+
+    /* ナビゲーター（2名）の描画（photoLabel＝写真未設定時のプレースホルダ文言） */
+    function renderNavigators(list, photoLabel) {
+      return list.map(n =>
+        '<div class="nav-person">' +
+          '<div class="nav-photo">' +
+            (n.photo ? '<img src="' + n.photo + '" alt="' + n.name + '">' : photoLabel) +
+          '</div>' +
+          '<h3>' + n.name + '</h3>' +
+          '<p class="role">' + n.role + '</p>' +
+        '</div>'
+      ).join("");
+    }
+
+    /* 単純なリスト（課題・メリット・実績）の描画 */
+    function renderList(items) {
+      return items.map(t => '<li>' + t + '</li>').join("");
+    }
+
+    /* 言語切替：CONTENTを元に全要素を再描画する */
+    function setLang(lang) {
+      const T = CONTENT[lang];
+      document.documentElement.lang = lang;
+
+      document.getElementById("versionBar").textContent = T.version;
+
+      /* テキストのみの要素 */
+      document.querySelectorAll("[data-t]").forEach(el => {
+        el.textContent = T[el.dataset.t];
+      });
+      /* HTMLを含む要素（赤色アクセント等） */
+      document.querySelectorAll("[data-html]").forEach(el => {
+        el.innerHTML = T[el.dataset.html];
+      });
+      /* リスト系のテンプレート描画 */
+      document.querySelector('[data-list="problems"]').innerHTML = renderList(T.problems);
+      document.querySelector('[data-list="values"]').innerHTML = renderList(T.values);
+      document.querySelector('[data-list="nav_points"]').innerHTML = renderList(T.nav_points);
+      document.querySelector('[data-list="experiences"]').innerHTML = renderExperiences(T.experiences);
+      document.querySelector('[data-list="plans"]').innerHTML = renderPlans(T.plans, T.plan_img_label);
+      document.querySelector('[data-list="navigators"]').innerHTML = renderNavigators(T.navigators, T.ph_nav);
+
+      /* 切替ボタンの選択状態 */
+      document.querySelectorAll(".lang-toggle button").forEach(b => {
+        b.classList.toggle("active", b.dataset.lang === lang);
+      });
+    }
+
+    /* 初期表示は英語（ターゲットは訪日外国人のため） */
+    setLang("en");
+  </script>
+
+</body>
+</html>
