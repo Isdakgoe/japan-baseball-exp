@@ -74,15 +74,13 @@
     html[lang="ja"] [data-ja] { display: revert; }
     html[lang="it"] [data-it] { display: revert; }
 
-    /* バージョン情報バー（規約に基づき最上部に常設） */
-    /* 更新情報バー（ソース上には保持するがUIには表示しない） */
-    .version-bar { display: none; }
-    .version-bar-hidden {
+    /* 更新情報バー（規約に基づき最上部に常設） */
+    .version-bar {
       background: #0a1730;
-      color: #c7d2e4;
-      font-size: 12px;
+      color: #7f8ea8;
+      font-size: 11px;
       letter-spacing: .02em;
-      padding: 7px 14px;
+      padding: 5px 14px;
       text-align: center;
     }
 
@@ -148,7 +146,12 @@
       letter-spacing: .01em; margin: 0 0 16px;
       text-transform: uppercase; max-width: var(--hero-w);
     }
-    html[lang="ja"] .hero h1 { letter-spacing: .02em; line-height: 1.18; }
+    /* 日本語見出しは1行で表示（折り返させない） */
+    html[lang="ja"] .hero h1 {
+      letter-spacing: .01em; line-height: 1.2;
+      white-space: nowrap; max-width: none;
+      font-size: clamp(24px, 6.4vw, 60px);
+    }
     .hero h1 .accent { color: var(--red); }
     .hero p.lead {
       font-size: clamp(16px, 2.4vw, 20px); max-width: var(--hero-w);
@@ -167,6 +170,35 @@
     /* セクション共通 */
     section.block { padding: 44px 0; }
     .section-head { max-width: 720px; margin-bottom: 24px; }
+    /* セクション番号（1/7 のように全体の中の位置を示す） */
+    .step {
+      display: inline-flex; align-items: baseline; gap: 6px;
+      background: var(--ink); color: var(--paper);
+      border-radius: 999px; padding: 4px 12px; margin-bottom: 10px;
+      font-size: 12px; font-weight: 700; letter-spacing: .06em;
+    }
+    .step .now { font-family: "Anton", sans-serif; font-size: 15px; color: #fff; }
+    .step .total { opacity: .6; }
+    .contact .step { background: var(--red); }
+
+    /* 目次（章の一覧。現在地の把握と見返しを容易にする） */
+    .toc {
+      display: flex; flex-wrap: wrap; gap: 8px;
+      padding: 14px 0 0; margin: 0;
+    }
+    .toc a {
+      display: inline-flex; align-items: center; gap: 7px;
+      border: 1px solid var(--line); border-radius: 999px;
+      padding: 7px 14px; text-decoration: none;
+      background: var(--paper-2); color: var(--ink);
+      font-size: 13px; font-weight: 600;
+      transition: background .15s ease, color .15s ease;
+    }
+    .toc a:hover { background: var(--ink); color: var(--paper); }
+    .toc a .n {
+      font-family: "Anton", sans-serif; font-size: 13px; color: var(--red);
+    }
+    .toc a:hover .n { color: #fff; }
     .kicker {
       font-weight: 700; letter-spacing: .14em; text-transform: uppercase;
       font-size: 13px; color: var(--red); margin: 0 0 10px;
@@ -237,14 +269,14 @@
     /* スワイプ可能であることを示すヒント */
     .swipe-hint { color: var(--muted); font-size: 13px; margin: 10px 0 0; }
 
-    /* 年間イベントカレンダー（横スクロールのカルーセル） */
+    /* 年間イベントカレンダー（1列ずつの横カルーセル） */
     .events {
       display: flex; gap: 16px; overflow-x: auto;
       scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch;
       padding-bottom: 10px;
     }
     .event-cat {
-      flex: 0 0 calc(50% - 8px); max-width: 460px; scroll-snap-align: start;
+      flex: 0 0 340px; scroll-snap-align: start;
       background: var(--paper-2); border: 1px solid var(--line);
       border-radius: var(--r); padding: 18px 20px;
     }
@@ -254,40 +286,39 @@
       border-left: 4px solid var(--red); padding-left: 10px;
     }
     .event-row {
-      display: grid; grid-template-columns: 132px 1fr; gap: 12px;
+      display: block;
       padding: 9px 0; border-bottom: 1px dashed var(--line);
     }
     .event-row:last-child { border-bottom: 0; }
-    .event-date { font-weight: 700; color: var(--red); font-size: 13px; font-variant-numeric: tabular-nums; }
+    .event-date { display: block; font-weight: 700; color: var(--red); font-size: 12px; font-variant-numeric: tabular-nums; margin-bottom: 2px; }
     .event-name { font-weight: 600; color: var(--ink); font-size: 15px; }
     .event-venue { color: var(--muted); font-size: 13px; }
     .events-note { color: var(--muted); font-size: 13px; margin: 16px 0 0; }
 
-    /* ナビゲーター（常に横並び。3名以上は右スワイプのカルーセル） */
+    /* ナビゲーター（スマホでも2名が横に並ぶ。3名以上は右スワイプ） */
     .navigators {
-      display: flex; gap: 16px; overflow-x: auto;
+      display: flex; gap: 12px; overflow-x: auto;
       scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch;
       padding-bottom: 10px; scrollbar-width: thin;
     }
     .nav-person {
-      flex: 0 0 calc(50% - 8px); max-width: 340px; scroll-snap-align: start;
-      background: var(--ink); color: #e7edf6; border-radius: var(--r); padding: 20px;
+      flex: 0 0 calc(50% - 6px); scroll-snap-align: start;
+      background: var(--ink); color: #e7edf6; border-radius: var(--r); padding: 18px;
     }
-    .nav-person h3 { margin: 0 0 4px; font-size: 20px; color: #fff; }
-    .nav-person .role { color: var(--gold); font-weight: 600; margin: 0; font-size: 14px; }
-    /* 写真の代わりにイニシャルを表示 */
-    .nav-head { display: grid; grid-template-columns: auto 1fr; gap: 14px; align-items: center; margin-bottom: 14px; }
+    .nav-person .role { color: var(--gold); font-weight: 600; margin: 0; font-size: 13px; line-height: 1.4; }
+    /* 写真の代わりにイニシャルを表示（狭い幅でも収まるよう縦積み） */
+    .nav-head { margin-bottom: 12px; }
     .nav-initial {
-      width: 52px; height: 52px; border-radius: 50%;
-      display: grid; place-items: center;
+      width: 44px; height: 44px; border-radius: 50%;
+      display: grid; place-items: center; margin-bottom: 10px;
       background: var(--red); color: #fff;
-      font-family: "Anton", sans-serif; font-size: 24px; line-height: 1;
+      font-family: "Anton", sans-serif; font-size: 20px; line-height: 1;
     }
-    .nav-name { display: block; font-size: 20px; font-weight: 700; color: #fff; letter-spacing: .02em; }
+    .nav-name { display: block; font-size: 19px; font-weight: 700; color: #fff; letter-spacing: .02em; margin-bottom: 2px; }
     .nav-facts { list-style: none; margin: 0; padding: 0; }
     .nav-facts li {
-      padding: 7px 0 7px 18px; position: relative;
-      font-size: 14px; color: #c7d2e4; border-bottom: 1px dashed rgba(255,255,255,.12);
+      padding: 7px 0 7px 16px; position: relative;
+      font-size: 13px; color: #c7d2e4; border-bottom: 1px dashed rgba(255,255,255,.12);
     }
     .nav-facts li:last-child { border-bottom: 0; }
     .nav-facts li::before { content: "▸"; position: absolute; left: 0; color: var(--gold); }
@@ -405,11 +436,15 @@
       .sns { grid-template-columns: 1fr 1fr; }
       .timeline li { grid-template-columns: 52px 1fr; }
       .fab-cta { right: 14px; bottom: 14px; padding: 12px 18px; font-size: 14px; }
-      /* カルーセルは1枚ずつ表示（横スワイプで移動） */
-      .plan, .event-cat, .nav-person { flex-basis: 86%; }
-      .event-row { grid-template-columns: 104px 1fr; }
+      /* カルーセル：プランとカレンダーは1枚ずつ、ナビゲーターは2名を並べる */
+      .plan { flex-basis: 86%; }
+      .event-cat { flex: 0 0 84%; }
+      .nav-person { flex: 0 0 calc(50% - 6px); padding: 14px; }
+      .nav-facts li { font-size: 12px; }
+      .nav-name { font-size: 17px; }
       .lead-form { grid-template-columns: 1fr; }
       .map-frame iframe { height: 250px; }
+      .toc a { font-size: 12px; padding: 6px 11px; }
       /* 3言語ボタンを収めるためヘッダーを軽く圧縮 */
       .brand { font-size: 16px; letter-spacing: .02em; }
       .lang-toggle button { padding: 6px 9px; font-size: 12px; }
@@ -451,15 +486,17 @@
           <a href="#contact" class="btn btn-primary" data-t="hero_cta1"></a>
           <a href="#experiences" class="btn btn-ghost" data-t="hero_cta2"></a>
         </div>
+        <nav class="toc" data-list="toc"></nav>
       </div>
     </section>
 
     <hr class="stitch">
 
     <!-- コンセプト -->
-    <section class="block">
+    <section class="block" id="concept">
       <div class="wrap">
         <div class="section-head">
+          <span class="step"><span class="now">1</span><span class="total">/ 9</span></span>
           <p class="kicker" data-t="concept_kicker"></p>
           <h2 data-t="concept_title"></h2>
           <p data-t="concept_body"></p>
@@ -468,9 +505,10 @@
     </section>
 
     <!-- 課題 → 解決 -->
-    <section class="block alt">
+    <section class="block alt" id="why">
       <div class="wrap">
         <div class="section-head">
+          <span class="step"><span class="now">2</span><span class="total">/ 9</span></span>
           <p class="kicker" data-t="solve_kicker"></p>
           <h2 data-t="solve_title"></h2>
         </div>
@@ -491,6 +529,7 @@
     <section class="block" id="experiences">
       <div class="wrap">
         <div class="section-head">
+          <span class="step"><span class="now">3</span><span class="total">/ 9</span></span>
           <p class="kicker" data-t="exp_kicker"></p>
           <h2 data-t="exp_title"></h2>
           <p data-t="exp_sub"></p>
@@ -503,6 +542,7 @@
     <section class="block alt" id="events">
       <div class="wrap">
         <div class="section-head">
+          <span class="step"><span class="now">4</span><span class="total">/ 9</span></span>
           <p class="kicker" data-t="events_kicker"></p>
           <h2 data-t="events_title"></h2>
           <p data-t="events_sub"></p>
@@ -513,9 +553,10 @@
     </section>
 
     <!-- 1日プラン例 -->
-    <section class="block">
+    <section class="block" id="plans">
       <div class="wrap">
         <div class="section-head">
+          <span class="step"><span class="now">5</span><span class="total">/ 9</span></span>
           <p class="kicker" data-t="plan_kicker"></p>
           <h2 data-t="plan_title"></h2>
         </div>
@@ -525,9 +566,10 @@
     </section>
 
     <!-- ナビゲーター紹介（2名） -->
-    <section class="block alt">
+    <section class="block alt" id="navigators">
       <div class="wrap">
         <div class="section-head">
+          <span class="step"><span class="now">6</span><span class="total">/ 9</span></span>
           <p class="kicker" data-t="nav_kicker"></p>
           <h2 data-t="nav_title"></h2>
         </div>
@@ -540,6 +582,7 @@
     <section class="block" id="venues">
       <div class="wrap">
         <div class="section-head">
+          <span class="step"><span class="now">7</span><span class="total">/ 9</span></span>
           <p class="kicker" data-t="venue_kicker"></p>
           <h2 data-t="venue_title"></h2>
           <p data-t="venue_sub"></p>
@@ -555,6 +598,7 @@
     <section class="block alt" id="faq">
       <div class="wrap">
         <div class="section-head">
+          <span class="step"><span class="now">8</span><span class="total">/ 9</span></span>
           <p class="kicker" data-t="faq_kicker"></p>
           <h2 data-t="faq_title"></h2>
         </div>
@@ -565,6 +609,7 @@
     <section class="block contact" id="contact">
       <div class="wrap">
         <div class="section-head">
+          <span class="step"><span class="now">9</span><span class="total">/ 9</span></span>
           <p class="kicker" data-t="contact_kicker"></p>
           <h2 data-t="contact_title"></h2>
           <p data-t="contact_body"></p>
@@ -649,7 +694,7 @@
     */
     const CONTENT = {
       en: {
-        version: "## Version-11 — 20260713 110000 更新 - フォームを日程カレンダー/言語選択/体験の複数選択に改善、プランとカレンダーを横カルーセル化、ナビゲーター名をYOSHIOに変更し総括文を削除、更新情報バーをUI非表示化、上下スクロール量を削減",
+        version: "## Version-12 — 2026/07/13 10:54 更新 - 章番号(1/9)と目次を追加し現在地を可視化、カレンダーを1列表示に、ナビゲーターをスマホでも2名並びに、更新情報バーを再表示",
         hero_eyebrow: "Inbound baseball experiences in Japan",
         hero_title: 'FEEL JAPANESE <span class="accent">BASEBALL</span> FROM THE INSIDE',
         hero_lead: "Stadiums, sandlots, and the craft behind the game. A local who lives Japanese baseball guides you past the language barrier and straight into the real thing.",
@@ -707,6 +752,17 @@
         form_lang: "Preferred language",
         form_lang_options: ["English", "日本語 (Japanese)", "Italiano (Italian)"],
         swipe_hint: "→ Swipe to see more",
+        toc: [
+          { id: "concept", label: "Concept" },
+          { id: "why", label: "Why us" },
+          { id: "experiences", label: "Experiences" },
+          { id: "events", label: "Calendar" },
+          { id: "plans", label: "Sample days" },
+          { id: "navigators", label: "Navigators" },
+          { id: "venues", label: "Venues" },
+          { id: "faq", label: "FAQ" },
+          { id: "contact", label: "Contact" }
+        ],
         form_interest: "What interests you most (choose any)",
         form_interest_options: ["Pro baseball (NPB)", "High school baseball", "University baseball", "Corporate baseball", "Play in a sandlot game", "Gear shops & glove workshop", "Not sure yet — suggest me something"],
         form_message: "Anything else? (teams, budget, requests)",
@@ -805,7 +861,7 @@
         ]
       },
       ja: {
-        version: "## Version-11 — 20260713 110000 更新 - フォームを日程カレンダー/言語選択/体験の複数選択に改善、プランとカレンダーを横カルーセル化、ナビゲーター名をYOSHIOに変更し総括文を削除、更新情報バーをUI非表示化、上下スクロール量を削減",
+        version: "## Version-12 — 2026/07/13 10:54 更新 - 章番号(1/9)と目次を追加し現在地を可視化、カレンダーを1列表示に、ナビゲーターをスマホでも2名並びに、更新情報バーを再表示",
         hero_eyebrow: "日本の野球を体感するインバウンド体験",
         hero_title: '日本独自の<span class="accent">野球</span>を、日本にて。',
         hero_lead: "スタジアム、草野球、そして道具を生む職人技。日本の野球を愛するナビゲーターが、言葉の壁を越えて「本物」へお連れします。",
@@ -863,6 +919,17 @@
         form_lang: "ご希望の言語",
         form_lang_options: ["English（英語）", "日本語", "Italiano（イタリア語）"],
         swipe_hint: "→ スワイプで他のプランも見られます",
+        toc: [
+          { id: "concept", label: "コンセプト" },
+          { id: "why", label: "選ばれる理由" },
+          { id: "experiences", label: "体験メニュー" },
+          { id: "events", label: "野球カレンダー" },
+          { id: "plans", label: "プラン例" },
+          { id: "navigators", label: "ナビゲーター" },
+          { id: "venues", label: "球場" },
+          { id: "faq", label: "よくある質問" },
+          { id: "contact", label: "お問い合わせ" }
+        ],
         form_interest: "興味のある体験（複数選択可）",
         form_interest_options: ["プロ野球（NPB）", "高校野球", "大学野球", "社会人野球", "草野球に参加する", "野球専門店・グラブ工房", "まだ決めていない（提案してほしい）"],
         form_message: "その他ご要望（球団・予算など）",
@@ -961,7 +1028,7 @@
         ]
       },
       it: {
-        version: "## Version-11 — 20260713 110000 更新 - フォームを日程カレンダー/言語選択/体験の複数選択に改善、プランとカレンダーを横カルーセル化、ナビゲーター名をYOSHIOに変更し総括文を削除、更新情報バーをUI非表示化、上下スクロール量を削減",
+        version: "## Version-12 — 2026/07/13 10:54 更新 - 章番号(1/9)と目次を追加し現在地を可視化、カレンダーを1列表示に、ナビゲーターをスマホでも2名並びに、更新情報バーを再表示",
         hero_eyebrow: "Esperienze di baseball in Giappone per i visitatori",
         hero_title: 'VIVI IL <span class="accent">BASEBALL</span> GIAPPONESE DA DENTRO',
         hero_lead: "Stadi, campi di quartiere e l'artigianato dietro al gioco. Un esperto del posto che vive il baseball giapponese ti guida oltre la barriera linguistica, dritto nel cuore del gioco.",
@@ -1019,6 +1086,17 @@
         form_lang: "Lingua preferita",
         form_lang_options: ["English (Inglese)", "日本語 (Giapponese)", "Italiano"],
         swipe_hint: "→ Scorri per vedere di più",
+        toc: [
+          { id: "concept", label: "Concept" },
+          { id: "why", label: "Perché noi" },
+          { id: "experiences", label: "Esperienze" },
+          { id: "events", label: "Calendario" },
+          { id: "plans", label: "Giornate tipo" },
+          { id: "navigators", label: "Navigatori" },
+          { id: "venues", label: "Stadi" },
+          { id: "faq", label: "FAQ" },
+          { id: "contact", label: "Contatti" }
+        ],
         form_interest: "Cosa ti interessa (scelta multipla)",
         form_interest_options: ["Baseball pro (NPB)", "Baseball liceale", "Baseball universitario", "Baseball aziendale", "Giocare una partita amatoriale", "Negozi e laboratorio del guantone", "Non so ancora — consigliatemi voi"],
         form_message: "Altro? (squadre, budget, richieste)",
@@ -1183,6 +1261,13 @@
       ).join("");
     }
 
+    /* 目次の描画（現在地の把握とジャンプ用） */
+    function renderToc(list) {
+      return list.map((t, i) =>
+        '<a href="#' + t.id + '"><span class="n">' + (i + 1) + '</span>' + t.label + '</a>'
+      ).join("");
+    }
+
     /* 単純なリスト（課題・メリット・実績）の描画 */
     function renderList(items) {
       return items.map(t => '<li>' + t + '</li>').join("");
@@ -1244,6 +1329,7 @@
       document.querySelector('[data-list="plans"]').innerHTML = renderPlans(T.plans);
       document.querySelector('[data-list="navigators"]').innerHTML = renderNavigators(T.navigators);
       document.querySelector('[data-list="faqs"]').innerHTML = renderFaqs(T.faqs);
+      document.querySelector('[data-list="toc"]').innerHTML = renderToc(T.toc);
       renderVenues(T.venues);
 
       /* 切替ボタンの選択状態 */
