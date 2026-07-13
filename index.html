@@ -146,6 +146,9 @@
       letter-spacing: .01em; margin: 0 0 16px;
       text-transform: uppercase; max-width: var(--hero-w);
     }
+    /* イタリア語見出しは指定表記をそのまま表示（全大文字化しない） */
+    html[lang="it"] .hero h1 { text-transform: none; line-height: 1.1; }
+
     /* 日本語見出しは1行で表示（折り返させない） */
     html[lang="ja"] .hero h1 {
       letter-spacing: .01em; line-height: 1.2;
@@ -694,7 +697,7 @@
     */
     const CONTENT = {
       en: {
-        version: "## Version-12 — 2026/07/13 10:54 更新 - 章番号(1/9)と目次を追加し現在地を可視化、カレンダーを1列表示に、ナビゲーターをスマホでも2名並びに、更新情報バーを再表示",
+        version: "## Version-13 — 2026/07/13 11:20 更新 - イタリア語のキャッチコピー・リード文・体験説明をネイティブ表現に改善",
         hero_eyebrow: "Inbound baseball experiences in Japan",
         hero_title: 'FEEL JAPANESE <span class="accent">BASEBALL</span> FROM THE INSIDE',
         hero_lead: "Stadiums, sandlots, and the craft behind the game. A local who lives Japanese baseball guides you past the language barrier and straight into the real thing.",
@@ -861,7 +864,7 @@
         ]
       },
       ja: {
-        version: "## Version-12 — 2026/07/13 10:54 更新 - 章番号(1/9)と目次を追加し現在地を可視化、カレンダーを1列表示に、ナビゲーターをスマホでも2名並びに、更新情報バーを再表示",
+        version: "## Version-13 — 2026/07/13 11:20 更新 - イタリア語のキャッチコピー・リード文・体験説明をネイティブ表現に改善",
         hero_eyebrow: "日本の野球を体感するインバウンド体験",
         hero_title: '日本独自の<span class="accent">野球</span>を、日本にて。',
         hero_lead: "スタジアム、草野球、そして道具を生む職人技。日本の野球を愛するナビゲーターが、言葉の壁を越えて「本物」へお連れします。",
@@ -1028,10 +1031,10 @@
         ]
       },
       it: {
-        version: "## Version-12 — 2026/07/13 10:54 更新 - 章番号(1/9)と目次を追加し現在地を可視化、カレンダーを1列表示に、ナビゲーターをスマホでも2名並びに、更新情報バーを再表示",
-        hero_eyebrow: "Esperienze di baseball in Giappone per i visitatori",
-        hero_title: 'VIVI IL <span class="accent">BASEBALL</span> GIAPPONESE DA DENTRO',
-        hero_lead: "Stadi, campi di quartiere e l'artigianato dietro al gioco. Un esperto del posto che vive il baseball giapponese ti guida oltre la barriera linguistica, dritto nel cuore del gioco.",
+        version: "## Version-13 — 2026/07/13 11:20 更新 - イタリア語のキャッチコピー・リード文・体験説明をネイティブ表現に改善",
+        hero_eyebrow: "Esperienza del baseball giapponese per turisti",
+        hero_title: 'Vivi da vicino il vero <span class="accent">baseball</span> giapponese',
+        hero_lead: "Un esperto vi condurrà nel baseball giapponese oltrepassando la barriera linguistica, permettendovi di entrare all'interno del meraviglioso mondo del baseball, visitando stadi, campi di quartiere e gli artigiani del baseball.",
         hero_cta1: "Organizza la mia esperienza",
         hero_cta2: "Scopri le esperienze",
         concept_kicker: "Concept",
@@ -1043,7 +1046,7 @@
         value_head: "Cosa ottieni con noi",
         exp_kicker: "Esperienze",
         exp_title: "Sei modi per vivere il gioco",
-        exp_sub: "Combinale come vuoi in una giornata su misura.",
+        exp_sub: "Combinale come vuoi! Per una giornata su misura.",
         events_kicker: "Calendario del baseball",
         events_title: "I grandi eventi della stagione 2026",
         events_sub: "Organizza il viaggio intorno ai momenti che contano: dicci una data e costruiamo tutto attorno.",
@@ -1123,7 +1126,7 @@
           "Ti spieghiamo cori ed etichetta, così ti integri subito."
         ],
         experiences: [
-          { tag: "NPB", title: "Baseball Pro", body: "Cori con le trombe, tribune gremite e il leggendario cibo da stadio: l'esperienza completa." },
+          { tag: "NPB", title: "Baseball Pro", body: "Cori, trombe, tribune gremite e il leggendario cibo da stadio: un'esperienza completa." },
           { tag: "Aziendale", title: "Baseball Aziendale", body: "Vivi l'intensità del baseball delle leghe aziendali, un palcoscenico tutto giapponese per i migliori dilettanti." },
           { tag: "Liceale", title: "Baseball Liceale", body: "Le radici del vivaio giapponese: il Koshien e le qualificazioni regionali con il tifo delle bande musicali." },
           { tag: "Amatoriale", title: "Gioca una Partita Amatoriale", body: "Scendi in campo come ospite di una squadra locale, gioca e fai amicizia con i giocatori di tutti i giorni." },
