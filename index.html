@@ -6,6 +6,21 @@
   <title>Japan Baseball Experience — Feel Japanese Baseball From the Inside</title>
   <meta name="description" content="Insider baseball experiences across Japan: pro games, high school baseball, sandlot play, gear shops and glove-making workshops. Guided by a local who lives the game.">
 
+  <!-- SNS共有時の表示（OGP）。公開URLに合わせて og:url / og:image を差し替える -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Japan Baseball Experience">
+  <meta property="og:title" content="Japan Baseball Experience — Feel Japanese Baseball From the Inside">
+  <meta property="og:description" content="Pro games, high school baseball, sandlot play, gear shops and glove-making workshops. Guided by locals who live the game.">
+  <meta property="og:url" content="https://your-username.github.io/your-repo/">
+  <meta property="og:image" content="https://your-username.github.io/your-repo/ogp.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Japan Baseball Experience">
+  <meta name="twitter:description" content="Feel Japanese baseball from the inside — pro, high school, sandlot, gear and craft.">
+  <meta name="twitter:image" content="https://your-username.github.io/your-repo/ogp.png">
+
+  <!-- favicon（野球ボールを模した軽量SVG。外部ファイル不要） -->
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%23f3ead8' stroke='%230e1f3a' stroke-width='2'/%3E%3Cpath d='M7 5c4 6 4 16 0 22M25 5c-4 6-4 16 0 22' fill='none' stroke='%23c8102e' stroke-width='2' stroke-dasharray='3 2'/%3E%3C/svg%3E">
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=Spline+Sans:wght@400;500;600&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap" rel="stylesheet">
@@ -205,21 +220,33 @@
     }
     .plan h3 { margin: 0 0 4px; color: var(--ink); font-size: 20px; }
     .plan .summary { color: var(--muted); margin: 0 0 14px; font-size: 15px; }
-    /* 画像（正方形・左）＋タイムライン（右） */
-    .plan-grid { display: grid; grid-template-columns: 200px 1fr; gap: 22px; align-items: start; }
-    .plan-media {
-      aspect-ratio: 1 / 1; border-radius: 10px; overflow: hidden;
-      border: 2px dashed var(--line); background: rgba(255,255,255,.5);
-      display: grid; place-items: center; color: var(--muted);
-      font-size: 13px; text-align: center; padding: 10px;
-    }
-    .plan-media img { width: 100%; height: 100%; object-fit: cover; }
     .timeline { list-style: none; margin: 0; padding: 0; }
     .timeline li {
       display: grid; grid-template-columns: 64px 1fr; gap: 14px;
       padding: 6px 0; align-items: start;
     }
     .timeline .t { font-weight: 700; color: var(--red); font-variant-numeric: tabular-nums; }
+
+    /* 年間イベントカレンダー */
+    .events { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    .event-cat {
+      background: var(--paper-2); border: 1px solid var(--line);
+      border-radius: var(--r); padding: 20px 22px;
+    }
+    .event-cat-title {
+      margin: 0 0 10px; font-size: 14px; font-weight: 700; letter-spacing: .08em;
+      text-transform: uppercase; color: var(--ink);
+      border-left: 4px solid var(--red); padding-left: 10px;
+    }
+    .event-row {
+      display: grid; grid-template-columns: 132px 1fr; gap: 12px;
+      padding: 9px 0; border-bottom: 1px dashed var(--line);
+    }
+    .event-row:last-child { border-bottom: 0; }
+    .event-date { font-weight: 700; color: var(--red); font-size: 13px; font-variant-numeric: tabular-nums; }
+    .event-name { font-weight: 600; color: var(--ink); font-size: 15px; }
+    .event-venue { color: var(--muted); font-size: 13px; }
+    .events-note { color: var(--muted); font-size: 13px; margin: 16px 0 0; }
 
     /* ナビゲーター（常に横並び。3名以上は右スワイプのカルーセル） */
     .nav-lead { max-width: 760px; margin: 0 0 16px; font-size: 17px; }
@@ -234,24 +261,71 @@
       flex: 0 0 calc(50% - 8px); max-width: 340px; scroll-snap-align: start;
       background: var(--ink); color: #e7edf6; border-radius: var(--r); padding: 20px;
     }
-    /* 正方形の顔写真スロット（あとから差し替え可能） */
-    .nav-photo {
-      aspect-ratio: 1 / 1; border-radius: 10px; overflow: hidden;
-      border: 2px dashed rgba(255,255,255,.3); background: rgba(255,255,255,.05);
-      display: grid; place-items: center; color: #93a3bd; font-size: 13px;
-      text-align: center; padding: 10px; margin-bottom: 14px;
-    }
-    .nav-photo img { width: 100%; height: 100%; object-fit: cover; }
     .nav-person h3 { margin: 0 0 4px; font-size: 20px; color: #fff; }
     .nav-person .role { color: var(--gold); font-weight: 600; margin: 0; font-size: 14px; }
-
-    /* 画像プレースホルダ（差し込み用） */
-    .ph {
-      border: 2px dashed var(--line); border-radius: var(--r);
-      background: rgba(255,255,255,.4); color: var(--muted);
-      padding: 28px 20px; text-align: center; font-size: 14px; font-weight: 600;
-      margin: 16px 0 0;
+    /* 写真の代わりにイニシャルを表示 */
+    .nav-head { display: grid; grid-template-columns: auto 1fr; gap: 14px; align-items: center; margin-bottom: 14px; }
+    .nav-initial {
+      width: 52px; height: 52px; border-radius: 50%;
+      display: grid; place-items: center;
+      background: var(--red); color: #fff;
+      font-family: "Anton", sans-serif; font-size: 24px; line-height: 1;
     }
+    .nav-name { display: block; font-size: 20px; font-weight: 700; color: #fff; letter-spacing: .02em; }
+    .nav-facts { list-style: none; margin: 0; padding: 0; }
+    .nav-facts li {
+      padding: 7px 0 7px 18px; position: relative;
+      font-size: 14px; color: #c7d2e4; border-bottom: 1px dashed rgba(255,255,255,.12);
+    }
+    .nav-facts li:last-child { border-bottom: 0; }
+    .nav-facts li::before { content: "▸"; position: absolute; left: 0; color: var(--gold); }
+
+    /* FAQ（開閉式） */
+    .faq details {
+      background: var(--paper-2); border: 1px solid var(--line);
+      border-radius: 10px; padding: 14px 18px; margin-bottom: 10px;
+    }
+    .faq summary {
+      cursor: pointer; font-weight: 600; color: var(--ink); font-size: 16px;
+      list-style: none; display: flex; justify-content: space-between; gap: 12px; align-items: center;
+    }
+    .faq summary::-webkit-details-marker { display: none; }
+    .faq summary::after { content: "+"; color: var(--red); font-weight: 700; font-size: 20px; }
+    .faq details[open] summary::after { content: "−"; }
+    .faq details p { margin: 12px 0 0; color: var(--muted); font-size: 15px; }
+
+    /* 球場マップ */
+    .venue-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .venue-tabs button {
+      border: 1.5px solid var(--line); background: var(--paper-2); color: var(--ink);
+      border-radius: 999px; padding: 8px 16px; font: inherit; font-size: 14px; font-weight: 600;
+      cursor: pointer; transition: background .15s ease, color .15s ease;
+    }
+    .venue-tabs button.active { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+    .map-frame {
+      border: 1px solid var(--line); border-radius: var(--r); overflow: hidden;
+      background: var(--paper-2); line-height: 0;
+    }
+    .map-frame iframe { width: 100%; height: 380px; border: 0; }
+
+    /* 問い合わせフォーム */
+    .lead-form {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 12px;
+      max-width: 720px; margin: 0 auto 26px; text-align: left;
+    }
+    .lead-form .full { grid-column: 1 / -1; }
+    .lead-form label { display: block; font-size: 13px; font-weight: 600; color: #c7d2e4; margin-bottom: 5px; }
+    .lead-form input, .lead-form select, .lead-form textarea {
+      width: 100%; padding: 11px 13px; border-radius: 10px;
+      border: 1px solid rgba(255,255,255,.2); background: rgba(255,255,255,.07);
+      color: #fff; font: inherit; font-size: 15px;
+    }
+    .lead-form textarea { min-height: 90px; resize: vertical; }
+    .lead-form input::placeholder, .lead-form textarea::placeholder { color: #8fa0bb; }
+    .lead-form select option { color: #1b2330; }
+    .form-note { color: #93a3bd; font-size: 13px; margin: 10px 0 0; }
+    .sns-label { color: #c7d2e4; font-size: 14px; margin: 0 0 12px; font-weight: 600; }
+
 
     /* お問い合わせ／SNS */
     .contact { background: var(--ink); color: var(--paper); text-align: center; }
@@ -300,9 +374,11 @@
       .cards { grid-template-columns: 1fr; }
       .sns { grid-template-columns: 1fr 1fr; }
       .timeline li { grid-template-columns: 56px 1fr; }
-      /* プランの画像はタイムラインの上に（小さめにして縦スクロールを抑制） */
-      .plan-grid { grid-template-columns: 120px 1fr; gap: 14px; }
       .fab-cta { right: 14px; bottom: 14px; padding: 12px 18px; font-size: 14px; }
+      .events { grid-template-columns: 1fr; }
+      .event-row { grid-template-columns: 110px 1fr; }
+      .lead-form { grid-template-columns: 1fr; }
+      .map-frame iframe { height: 280px; }
       /* 3言語ボタンを収めるためヘッダーを軽く圧縮 */
       .brand { font-size: 16px; letter-spacing: .02em; }
       .lang-toggle button { padding: 6px 9px; font-size: 12px; }
@@ -357,7 +433,6 @@
           <h2 data-t="concept_title"></h2>
           <p data-t="concept_body"></p>
         </div>
-        <div class="ph" data-t="ph_concept"></div>
       </div>
     </section>
 
@@ -393,20 +468,32 @@
       </div>
     </section>
 
+    <!-- 大きなイベントの年間カレンダー -->
+    <section class="block alt" id="events">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="kicker" data-t="events_kicker"></p>
+          <h2 data-t="events_title"></h2>
+          <p data-t="events_sub"></p>
+        </div>
+        <div class="events" data-list="events"></div>
+        <p class="events-note" data-t="events_note"></p>
+      </div>
+    </section>
+
     <!-- 1日プラン例 -->
-    <section class="block alt">
+    <section class="block">
       <div class="wrap">
         <div class="section-head">
           <p class="kicker" data-t="plan_kicker"></p>
           <h2 data-t="plan_title"></h2>
         </div>
         <div data-list="plans"></div>
-        <div class="ph" data-t="ph_plan"></div>
       </div>
     </section>
 
     <!-- ナビゲーター紹介（2名） -->
-    <section class="block">
+    <section class="block alt">
       <div class="wrap">
         <div class="section-head">
           <p class="kicker" data-t="nav_kicker"></p>
@@ -419,6 +506,32 @@
     </section>
 
     <!-- お問い合わせ／SNS -->
+    <!-- 球場マップ（アクセス不安の解消） -->
+    <section class="block" id="venues">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="kicker" data-t="venue_kicker"></p>
+          <h2 data-t="venue_title"></h2>
+          <p data-t="venue_sub"></p>
+        </div>
+        <div class="venue-tabs" id="venueTabs"></div>
+        <div class="map-frame">
+          <iframe id="venueMap" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Stadium map"></iframe>
+        </div>
+      </div>
+    </section>
+
+    <!-- よくある質問 -->
+    <section class="block alt" id="faq">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="kicker" data-t="faq_kicker"></p>
+          <h2 data-t="faq_title"></h2>
+        </div>
+        <div class="faq" data-list="faqs"></div>
+      </div>
+    </section>
+
     <section class="block contact" id="contact">
       <div class="wrap">
         <div class="section-head">
@@ -426,6 +539,40 @@
           <h2 data-t="contact_title"></h2>
           <p data-t="contact_body"></p>
         </div>
+
+        <!-- 問い合わせフォーム（送信先はFormspree等のIDを設定して有効化） -->
+        <form class="lead-form" id="leadForm" action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
+          <div>
+            <label for="f-name" data-t="form_name"></label>
+            <input id="f-name" type="text" name="name" required>
+          </div>
+          <div>
+            <label for="f-email" data-t="form_email"></label>
+            <input id="f-email" type="email" name="email" required>
+          </div>
+          <div>
+            <label for="f-date" data-t="form_date"></label>
+            <input id="f-date" type="text" name="dates" placeholder="2026.08.10 - 08.14">
+          </div>
+          <div>
+            <label for="f-people" data-t="form_people"></label>
+            <input id="f-people" type="number" name="people" min="1" value="2">
+          </div>
+          <div class="full">
+            <label for="f-interest" data-t="form_interest"></label>
+            <select id="f-interest" name="interest" data-select="form_interest_options"></select>
+          </div>
+          <div class="full">
+            <label for="f-msg" data-t="form_message"></label>
+            <textarea id="f-msg" name="message"></textarea>
+          </div>
+          <div class="full">
+            <button type="submit" class="btn btn-primary" data-t="form_submit"></button>
+            <p class="form-note" data-t="form_note"></p>
+          </div>
+        </form>
+
+        <p class="sns-label" data-t="sns_label"></p>
         <div class="sns">
           <a class="whatsapp" href="https://wa.me/0000000000" target="_blank" rel="noopener">WhatsApp</a>
           <a class="instagram" href="https://instagram.com/your_account" target="_blank" rel="noopener">Instagram</a>
@@ -452,7 +599,7 @@
     */
     const CONTENT = {
       en: {
-        version: "## Version-7 — 20260604 171000 更新 - イタリア語版を追加し、English/日本語/Italianoの3言語切替に対応",
+        version: "## Version-9 — 20260713 101500 更新 - 問い合わせフォーム/球場マップ/FAQを追加、OGP・favicon設定、ブラウザ言語の自動判定を実装、画像枠を削除しUI最適化、GOEプロフィールを追加",
         hero_eyebrow: "Inbound baseball experiences in Japan",
         hero_title: 'FEEL JAPANESE <span class="accent">BASEBALL</span> FROM THE INSIDE',
         hero_lead: "Stadiums, sandlots, and the craft behind the game. A local who lives Japanese baseball guides you past the language barrier and straight into the real thing.",
@@ -461,7 +608,6 @@
         concept_kicker: "Concept",
         concept_title: "Not MLB. Something all its own.",
         concept_body: "Japanese baseball evolved its own culture: electric stadium chants, the passion of high school players, and master craftsmen shaping gloves and bats by hand. No worrying about language or hard-to-book tickets — your navigator handles it all so you can simply feel the game.",
-        ph_concept: "[ Add a concept image here — e.g. a roaring stadium crowd ]",
         solve_kicker: "Why us",
         solve_title: "We turn the walls into a smooth ride.",
         problem_head: "Walls inbound fans hit",
@@ -469,14 +615,53 @@
         exp_kicker: "Experiences",
         exp_title: "Six ways to live the game",
         exp_sub: "Mix and match any of these into a fully custom day.",
+        events_kicker: "Baseball calendar",
+        events_title: "Big events through the 2026 season",
+        events_sub: "Plan your trip around the moments that matter — tell us a date and we build around it.",
+        events_note: "Postseason and some autumn dates are approximate and may shift with the standings. Ask us to plan around a specific event.",
+        events: [
+          { cat: "High School", items: [
+            { date: "2026.06 – 07", name: "Summer Koshien — Prefectural Qualifiers", venue: "Across Japan" },
+            { date: "2026.08.05 – 08.22", name: "Summer Koshien — National Tournament", venue: "Koshien Stadium, Hyogo" },
+            { date: "2026.11 (mid)", name: "Meiji Jingu Tournament (High School)", venue: "Jingu Stadium, Tokyo" }
+          ] },
+          { cat: "University", items: [
+            { date: "Spring 04–06 / Fall 09–11", name: "College Leagues (Tokyo Big6, Totoh & more)", venue: "Jingu Stadium & others" },
+            { date: "2026.06.08 – 06.14", name: "All-Japan University Championship", venue: "Jingu Stadium / Tokyo Dome" },
+            { date: "2026.11 (mid)", name: "Meiji Jingu Tournament (University)", venue: "Jingu Stadium, Tokyo" }
+          ] },
+          { cat: "Corporate", items: [
+            { date: "2026.08.26 – 09.06", name: "Intercity Baseball Championship", venue: "Tokyo Dome" },
+            { date: "2026.11 (approx.)", name: "Corporate Baseball Japan Championship", venue: "Kyocera Dome, Osaka" }
+          ] },
+          { cat: "Pro (NPB)", items: [
+            { date: "2026.03.27 – 10", name: "Regular Season (12 teams, ~6 games/week)", venue: "Across Japan" },
+            { date: "2026.05.26 – 06.14", name: "Interleague Play", venue: "Across Japan" },
+            { date: "2026.10.10 –", name: "Climax Series (postseason)", venue: "Top teams' home parks" },
+            { date: "2026.10.24 – 11.01", name: "Japan Series (final)", venue: "Champions' home parks" },
+            { date: "2026.10 (late)", name: "NPB Draft Meeting", venue: "Tokyo" }
+          ] }
+        ],
         plan_kicker: "Sample days",
         plan_title: "Example one-day plans",
-        plan_img_label: "[ Square image — upload later ]",
-        ph_plan: "[ Add photos of the experience — games, shops, workshops ]",
-        nav_kicker: "Your navigator",
+        venue_kicker: "Venues",
+        venue_title: "Where the games happen",
+        venue_sub: "Tap a stadium to see it on the map. We handle the route and meet you at the station.",
+        faq_kicker: "FAQ",
+        faq_title: "Questions we get a lot",
+        form_name: "Name",
+        form_email: "Email",
+        form_date: "Travel dates",
+        form_people: "Number of people",
+        form_interest: "What interests you most",
+        form_interest_options: ["Pro baseball (NPB)", "High school baseball", "University baseball", "Corporate baseball", "Play in a sandlot game", "Gear shops & glove workshop", "Not sure yet — suggest me something"],
+        form_message: "Anything else? (teams, budget, requests)",
+        form_submit: "Send request",
+        form_note: "We usually reply within 24 hours. No payment is required to enquire.",
+        sns_label: "Prefer to chat? Reach us directly:",
+        nav_kicker: "Your navigators",
         nav_title: "Guided by a true insider",
         nav_closing: "From pro-level data analysis to the local sandlot, I'll take you one step deeper into Japanese baseball than anyone else can.",
-        ph_nav: "[ Add your profile photo ]",
         contact_kicker: "Get in touch",
         contact_title: "Let's plan your custom trip",
         contact_body: "Tell me your dates and what you'd love to experience, and I'll build a fully tailored plan. Reach out on whichever channel you prefer — in English, Japanese or Italian.",
@@ -506,7 +691,6 @@
           {
             title: "1. Pro Baseball & Ballpark Food",
             summary: "Perfect for a first NPB game — from picking up goods to roaring in the cheer section.",
-            img: "",
             steps: [
               { t: "14:00", d: "Meet at the station, head to the ballpark." },
               { t: "14:30", d: "Limited-edition goods and ballpark gourmet around the stadium." },
@@ -517,7 +701,6 @@
           {
             title: "2. High School Baseball & Gear Shops",
             summary: "Japan's development culture plus its world-class gear shops, all in one day.",
-            img: "",
             steps: [
               { t: "09:00", d: "Meet at a central station, head to the venue." },
               { t: "10:00", d: "High school (or corporate) game with brass-band cheering." },
@@ -529,7 +712,6 @@
           {
             title: "3. Players Only — Sandlot Game & Glove Workshop",
             summary: "For those who want to play. Guest with a local team, then dive into the craft.",
-            img: "",
             steps: [
               { t: "08:30", d: "Meet, head to the ground." },
               { t: "09:30", d: "Guest with a local sandlot team — play and mingle." },
@@ -546,12 +728,37 @@
           "Business: building sports data platforms and supporting international sports exchange."
         ],
         navigators: [
-          { name: "2YOSHIO", role: "[ Role / specialty — edit here ]", photo: "" },
-          { name: "GOE", role: "[ Role / specialty — edit here ]", photo: "" }
+          { name: "2YOSHIO", role: "[ Role / specialty — edit here ]", facts: [
+            "[ Background — edit here ]",
+            "[ Baseball career — edit here ]",
+            "[ Work / expertise — edit here ]",
+            "[ Languages / interests — edit here ]"
+          ] },
+          { name: "GOE", role: "Sports data analyst · Former hardball player", facts: [
+            "From Kyushu, now based in Tokyo",
+            "Played hardball baseball through university",
+            "Works in sports data analysis",
+            "Studied in the USA, Canada, the Netherlands and Indonesia",
+            "Loves traveling abroad — knows how it feels to be the visitor"
+          ] }
+        ],
+        venues: [
+          { name: "Koshien Stadium", query: "Hanshin Koshien Stadium, Nishinomiya, Hyogo, Japan" },
+          { name: "Tokyo Dome", query: "Tokyo Dome, Bunkyo, Tokyo, Japan" },
+          { name: "Jingu Stadium", query: "Meiji Jingu Stadium, Shinjuku, Tokyo, Japan" },
+          { name: "Yokohama Stadium", query: "Yokohama Stadium, Yokohama, Japan" }
+        ],
+        faqs: [
+          { q: "How do I get the tickets?", a: "We book through official routes and choose seats that fit what you want — cheer section, behind home plate, or a quiet family area. You receive the tickets from us in person or digitally before the game." },
+          { q: "What happens if the game is rained out?", a: "We tell you the refund or rescheduling rules in advance and prepare a back-up plan for the day, such as an indoor batting center, a gear shop tour or a workshop visit." },
+          { q: "Do I need to speak Japanese?", a: "No. We attend with you in English, and can also support Japanese and Italian. We brief you on chants and stadium etiquette so you never feel lost." },
+          { q: "Where do we meet?", a: "Usually at a major station near the venue. We send clear instructions with photos beforehand, and travel to the stadium together." },
+          { q: "How much does it cost?", a: "It depends on the experience, tickets and group size. Tell us your dates and what you want to do — we send a clear quote with no obligation." },
+          { q: "Can I really join a sandlot game?", a: "Yes, if you have playing experience. We arrange a guest spot with a local team. Gear can be rented if you travel light." }
         ]
       },
       ja: {
-        version: "## Version-7 — 20260604 171000 更新 - イタリア語版を追加し、English/日本語/Italianoの3言語切替に対応",
+        version: "## Version-9 — 20260713 101500 更新 - 問い合わせフォーム/球場マップ/FAQを追加、OGP・favicon設定、ブラウザ言語の自動判定を実装、画像枠を削除しUI最適化、GOEプロフィールを追加",
         hero_eyebrow: "日本の野球を体感するインバウンド体験",
         hero_title: '日本の<span class="accent">野球</span>を、内側から。',
         hero_lead: "スタジアム、草野球、そして道具を生む職人技。日本の野球を愛するナビゲーターが、言葉の壁を越えて「本物」へお連れします。",
@@ -560,7 +767,6 @@
         concept_kicker: "コンセプト",
         concept_title: "MLBとは違う、独自の野球文化。",
         concept_body: "熱狂的な応援、高校球児の情熱、グラブやバットを手で仕上げる職人技。言葉の壁やチケット手配の難しさを気にすることなく、現地を知り尽くしたナビゲーターが、あなたに最適な特別な野球体験を提供します。",
-        ph_concept: "【ここにコンセプトイメージ画像（球場の熱狂など）を追加】",
         solve_kicker: "選ばれる理由",
         solve_title: "「壁」を、シームレスな体験に変えます。",
         problem_head: "訪日野球ファンが直面する壁",
@@ -568,14 +774,53 @@
         exp_kicker: "体験メニュー",
         exp_title: "野球を味わう6つの方法",
         exp_sub: "これらを自由に組み合わせ、完全オーダーメイドの1日を。",
+        events_kicker: "野球カレンダー",
+        events_title: "2026年シーズンの大きなイベント",
+        events_sub: "観たい瞬間に合わせて旅を計画。日程を教えていただければ、それに合わせて組み立てます。",
+        events_note: "ポストシーズンや一部の秋の大会は順位等により日程が変わる場合があります。特定の大会に合わせたご相談も承ります。",
+        events: [
+          { cat: "高校野球", items: [
+            { date: "2026.06〜07", name: "夏の甲子園 都道府県予選", venue: "全国各地" },
+            { date: "2026.08.05〜08.22", name: "夏の甲子園 本大会", venue: "甲子園球場（兵庫）" },
+            { date: "2026.11（中旬）", name: "明治神宮野球大会（高校の部）", venue: "神宮球場（東京）" }
+          ] },
+          { cat: "大学野球", items: [
+            { date: "春 04〜06 / 秋 09〜11", name: "大学リーグ戦（東京六大学・東都ほか）", venue: "神宮球場ほか" },
+            { date: "2026.06.08〜06.14", name: "全日本大学野球選手権", venue: "神宮球場・東京ドーム" },
+            { date: "2026.11（中旬）", name: "明治神宮野球大会（大学の部）", venue: "神宮球場（東京）" }
+          ] },
+          { cat: "社会人野球", items: [
+            { date: "2026.08.26〜09.06", name: "都市対抗野球大会", venue: "東京ドーム" },
+            { date: "2026.11（予定）", name: "社会人野球日本選手権", venue: "京セラドーム大阪" }
+          ] },
+          { cat: "プロ野球（NPB）", items: [
+            { date: "2026.03.27〜10", name: "リーグ戦（全12球団・週6試合前後）", venue: "全国各地" },
+            { date: "2026.05.26〜06.14", name: "セ・パ交流戦", venue: "全国各地" },
+            { date: "2026.10.10〜", name: "クライマックスシリーズ", venue: "上位チーム本拠地" },
+            { date: "2026.10.24〜11.01", name: "日本シリーズ", venue: "優勝チーム本拠地" },
+            { date: "2026.10（下旬）", name: "ドラフト会議", venue: "東京" }
+          ] }
+        ],
         plan_kicker: "プラン例",
         plan_title: "1日プランの例",
-        plan_img_label: "【正方形画像をあとから設置】",
-        ph_plan: "【ここにプランの様子（観戦・ショップ等）の画像を追加】",
+        venue_kicker: "球場",
+        venue_title: "試合が行われる球場",
+        venue_sub: "球場をタップすると地図が表示されます。ルート案内と駅での待ち合わせは私たちが対応します。",
+        faq_kicker: "よくある質問",
+        faq_title: "よくいただくご質問",
+        form_name: "お名前",
+        form_email: "メールアドレス",
+        form_date: "ご希望の日程",
+        form_people: "人数",
+        form_interest: "特に興味のある体験",
+        form_interest_options: ["プロ野球（NPB）", "高校野球", "大学野球", "社会人野球", "草野球に参加する", "野球専門店・グラブ工房", "まだ決めていない（提案してほしい）"],
+        form_message: "その他ご要望（球団・予算など）",
+        form_submit: "送信する",
+        form_note: "通常24時間以内に返信します。お問い合わせに費用はかかりません。",
+        sns_label: "チャットがお好みの方はこちらから：",
         nav_kicker: "ナビゲーター",
         nav_title: "現場を知る本物が案内します",
         nav_closing: "プロのデータ解析から草野球の現場まで。他では絶対に味わえない、一歩踏み込んだ日本の野球文化へお連れします。",
-        ph_nav: "【ここにプロフィール写真を追加】",
         contact_kicker: "お問い合わせ",
         contact_title: "オーダーメイドの旅を計画します",
         contact_body: "ご希望の日程と体験したい内容に合わせて、完全オーダーメイドの旅を計画します。お好みの媒体から、日本語・英語・イタリア語でお気軽にご連絡ください。",
@@ -605,7 +850,6 @@
           {
             title: "1. プロ野球熱狂＆スタジアムグルメ満喫プラン",
             summary: "初めての日本のプロ野球に。グッズ選びから応援席での熱狂まで網羅した王道コース。",
-            img: "",
             steps: [
               { t: "14:00", d: "駅に集合、球場へ移動。" },
               { t: "14:30", d: "球場周辺で限定グッズ購入、球場グルメの調達。" },
@@ -616,7 +860,6 @@
           {
             title: "2. 伝統の高校野球観戦＆野球専門店巡りプラン",
             summary: "育成文化の原点である高校野球と、世界に誇るギアショップを1日で巡る欲張りコース。",
-            img: "",
             steps: [
               { t: "09:00", d: "都内主要駅に集合、球場へ移動。" },
               { t: "10:00", d: "高校（または社会人）野球観戦。ブラスバンド応援を体感。" },
@@ -628,7 +871,6 @@
           {
             title: "3. 現役プレーヤー限定！草野球参戦＆グラブ工房見学プラン",
             summary: "自分でプレーしたい方へ。草野球に助っ人参加し、その後は職人の技に触れるコアなコース。",
-            img: "",
             steps: [
               { t: "08:30", d: "集合、グラウンドへ移動。" },
               { t: "09:30", d: "草野球チームにゲスト参戦。試合・交流。" },
@@ -645,12 +887,37 @@
           "ビジネス運営：スポーツデータプラットフォームの開発、国際的なスポーツ交流支援。"
         ],
         navigators: [
-          { name: "2YOSHIO", role: "【肩書き・専門をここに記載】", photo: "" },
-          { name: "GOE", role: "【肩書き・専門をここに記載】", photo: "" }
+          { name: "2YOSHIO", role: "【肩書き・専門をここに記載】", facts: [
+            "【出身・拠点をここに記載】",
+            "【野球歴をここに記載】",
+            "【職務・専門をここに記載】",
+            "【語学・趣味をここに記載】"
+          ] },
+          { name: "GOE", role: "スポーツデータアナリスト・元硬式野球部", facts: [
+            "九州出身、東京在住",
+            "大学まで硬式野球を経験",
+            "スポーツのデータ解析業務に従事",
+            "アメリカ・カナダ・オランダ・インドネシアへの留学経験",
+            "趣味は海外旅行。旅行者の視点に立った案内が強み"
+          ] }
+        ],
+        venues: [
+          { name: "甲子園球場", query: "阪神甲子園球場" },
+          { name: "東京ドーム", query: "東京ドーム" },
+          { name: "神宮球場", query: "明治神宮野球場" },
+          { name: "横浜スタジアム", query: "横浜スタジアム" }
+        ],
+        faqs: [
+          { q: "チケットはどのように受け取れますか？", a: "公式ルートで手配し、ご希望に合った座席（応援席・バックネット裏・落ち着いた席など）を選定します。試合前に対面またはデジタルでお渡しします。" },
+          { q: "雨天中止の場合はどうなりますか？", a: "払い戻しや振替のルールを事前にご説明し、当日は代替プラン（屋内バッティングセンター、専門店巡り、工房見学など）をご用意します。" },
+          { q: "日本語が話せなくても大丈夫ですか？", a: "問題ありません。英語で同行対応し、日本語・イタリア語にも対応可能です。応援方法やマナーも事前にご案内します。" },
+          { q: "待ち合わせ場所はどこですか？", a: "通常は球場最寄りの主要駅です。写真付きの分かりやすい案内を事前にお送りし、一緒に球場へ向かいます。" },
+          { q: "料金はどのくらいですか？", a: "体験内容・チケット・人数によって変わります。ご希望の日程とやりたいことをお知らせいただければ、無料でお見積りをお送りします。" },
+          { q: "本当に草野球に参加できますか？", a: "プレー経験があれば可能です。地元チームへのゲスト参加を手配します。道具のレンタルも対応できます。" }
         ]
       },
       it: {
-        version: "## Version-7 — 20260604 171000 更新 - イタリア語版を追加し、English/日本語/Italianoの3言語切替に対応",
+        version: "## Version-9 — 20260713 101500 更新 - 問い合わせフォーム/球場マップ/FAQを追加、OGP・favicon設定、ブラウザ言語の自動判定を実装、画像枠を削除しUI最適化、GOEプロフィールを追加",
         hero_eyebrow: "Esperienze di baseball in Giappone per i visitatori",
         hero_title: 'VIVI IL <span class="accent">BASEBALL</span> GIAPPONESE DA DENTRO',
         hero_lead: "Stadi, campi di quartiere e l'artigianato dietro al gioco. Un esperto del posto che vive il baseball giapponese ti guida oltre la barriera linguistica, dritto nel cuore del gioco.",
@@ -659,7 +926,6 @@
         concept_kicker: "Concept",
         concept_title: "Non è la MLB. È un mondo a sé.",
         concept_body: "Il baseball giapponese ha sviluppato una cultura tutta sua: cori elettrizzanti negli stadi, la passione dei giocatori delle scuole superiori e maestri artigiani che modellano guantoni e mazze a mano. Niente pensieri sulla lingua o sui biglietti difficili da prenotare: il tuo navigatore si occupa di tutto, così tu puoi semplicemente vivere il gioco.",
-        ph_concept: "[ Inserisci qui un'immagine concept — es. la folla in delirio allo stadio ]",
         solve_kicker: "Perché noi",
         solve_title: "Trasformiamo gli ostacoli in un percorso senza intoppi.",
         problem_head: "Gli ostacoli che incontrano i visitatori",
@@ -667,14 +933,53 @@
         exp_kicker: "Esperienze",
         exp_title: "Sei modi per vivere il gioco",
         exp_sub: "Combinale come vuoi in una giornata su misura.",
+        events_kicker: "Calendario del baseball",
+        events_title: "I grandi eventi della stagione 2026",
+        events_sub: "Organizza il viaggio intorno ai momenti che contano: dicci una data e costruiamo tutto attorno.",
+        events_note: "Le date dei playoff e di alcuni tornei autunnali sono indicative e possono cambiare in base alla classifica. Contattaci per organizzarti intorno a un evento specifico.",
+        events: [
+          { cat: "Liceale", items: [
+            { date: "2026.06 – 07", name: "Koshien Estivo — Qualificazioni Regionali", venue: "In tutto il Giappone" },
+            { date: "2026.08.05 – 08.22", name: "Koshien Estivo — Torneo Nazionale", venue: "Stadio Koshien (Hyogo)" },
+            { date: "2026.11 (metà)", name: "Torneo Meiji Jingu (Licei)", venue: "Stadio Jingu (Tokyo)" }
+          ] },
+          { cat: "Universitario", items: [
+            { date: "Prim. 04–06 / Aut. 09–11", name: "Campionati Universitari (Tokyo Big6, Totoh e altri)", venue: "Stadio Jingu e altri" },
+            { date: "2026.06.08 – 06.14", name: "Campionato Universitario Nazionale", venue: "Stadio Jingu / Tokyo Dome" },
+            { date: "2026.11 (metà)", name: "Torneo Meiji Jingu (Università)", venue: "Stadio Jingu (Tokyo)" }
+          ] },
+          { cat: "Aziendale", items: [
+            { date: "2026.08.26 – 09.06", name: "Campionato Intercittadino", venue: "Tokyo Dome" },
+            { date: "2026.11 (circa)", name: "Campionato del Giappone (Aziendale)", venue: "Kyocera Dome, Osaka" }
+          ] },
+          { cat: "Pro (NPB)", items: [
+            { date: "2026.03.27 – 10", name: "Stagione Regolare (12 squadre, ~6 partite/sett.)", venue: "In tutto il Giappone" },
+            { date: "2026.05.26 – 06.14", name: "Interlega", venue: "In tutto il Giappone" },
+            { date: "2026.10.10 –", name: "Climax Series (playoff)", venue: "Stadi delle migliori squadre" },
+            { date: "2026.10.24 – 11.01", name: "Japan Series (finale)", venue: "Stadi delle campioni" },
+            { date: "2026.10 (fine)", name: "Riunione del Draft NPB", venue: "Tokyo" }
+          ] }
+        ],
         plan_kicker: "Giornate tipo",
         plan_title: "Esempi di programmi giornalieri",
-        plan_img_label: "[ Immagine quadrata — da caricare ]",
-        ph_plan: "[ Aggiungi qui le foto dell'esperienza — partite, negozi, laboratori ]",
+        venue_kicker: "Stadi",
+        venue_title: "Dove si giocano le partite",
+        venue_sub: "Tocca uno stadio per vederlo sulla mappa. Al percorso e all'incontro in stazione pensiamo noi.",
+        faq_kicker: "FAQ",
+        faq_title: "Le domande più frequenti",
+        form_name: "Nome",
+        form_email: "Email",
+        form_date: "Date del viaggio",
+        form_people: "Numero di persone",
+        form_interest: "Cosa ti interessa di più",
+        form_interest_options: ["Baseball pro (NPB)", "Baseball liceale", "Baseball universitario", "Baseball aziendale", "Giocare una partita amatoriale", "Negozi e laboratorio del guantone", "Non so ancora — consigliatemi voi"],
+        form_message: "Altro? (squadre, budget, richieste)",
+        form_submit: "Invia richiesta",
+        form_note: "Di solito rispondiamo entro 24 ore. Richiedere un preventivo è gratuito.",
+        sns_label: "Preferisci scrivere? Contattaci qui:",
         nav_kicker: "I tuoi navigatori",
         nav_title: "Guidato da veri esperti del posto",
         nav_closing: "Dall'analisi dati di livello professionistico fino ai campi di quartiere, ti porteremo un passo più dentro al baseball giapponese come nessun altro.",
-        ph_nav: "[ Aggiungi la foto profilo ]",
         contact_kicker: "Contattaci",
         contact_title: "Pianifichiamo il tuo viaggio su misura",
         contact_body: "Dimmi le tue date e cosa ti piacerebbe vivere: creerò un programma completamente su misura. Scrivici sul canale che preferisci — in italiano, inglese o giapponese.",
@@ -704,7 +1009,6 @@
           {
             title: "1. Baseball Pro & Cibo da Stadio",
             summary: "Perfetto per la prima partita NPB: dal ritiro del merchandising al tifo in curva.",
-            img: "",
             steps: [
               { t: "14:00", d: "Ritrovo in stazione, partenza verso lo stadio." },
               { t: "14:30", d: "Gadget in edizione limitata e specialità gastronomiche intorno allo stadio." },
@@ -715,7 +1019,6 @@
           {
             title: "2. Baseball Liceale & Negozi di Attrezzatura",
             summary: "La cultura del vivaio giapponese e i negozi di attrezzatura di livello mondiale, in un solo giorno.",
-            img: "",
             steps: [
               { t: "09:00", d: "Ritrovo in una stazione centrale, partenza verso la sede." },
               { t: "10:00", d: "Partita liceale (o aziendale) con il tifo delle bande musicali." },
@@ -727,7 +1030,6 @@
           {
             title: "3. Solo Giocatori — Partita Amatoriale & Laboratorio del Guantone",
             summary: "Per chi vuole giocare. Ospite di una squadra locale, poi immersione nell'artigianato.",
-            img: "",
             steps: [
               { t: "08:30", d: "Ritrovo, partenza verso il campo." },
               { t: "09:30", d: "Ospite di una squadra amatoriale locale: gioca e socializza." },
@@ -744,8 +1046,33 @@
           "Business: sviluppo di piattaforme di dati sportivi e supporto agli scambi sportivi internazionali."
         ],
         navigators: [
-          { name: "2YOSHIO", role: "[ Ruolo / specialità — modifica qui ]", photo: "" },
-          { name: "GOE", role: "[ Ruolo / specialità — modifica qui ]", photo: "" }
+          { name: "2YOSHIO", role: "[ Ruolo / specialità — modifica qui ]", facts: [
+            "[ Origini / base — modifica qui ]",
+            "[ Carriera nel baseball — modifica qui ]",
+            "[ Lavoro / competenze — modifica qui ]",
+            "[ Lingue / interessi — modifica qui ]"
+          ] },
+          { name: "GOE", role: "Analista di dati sportivi · Ex giocatore di baseball", facts: [
+            "Originario del Kyushu, vive a Tokyo",
+            "Ha giocato a baseball fino all'università",
+            "Lavora nell'analisi dei dati sportivi",
+            "Ha studiato in USA, Canada, Paesi Bassi e Indonesia",
+            "Ama viaggiare all'estero: sa cosa significa essere il visitatore"
+          ] }
+        ],
+        venues: [
+          { name: "Stadio Koshien", query: "Hanshin Koshien Stadium, Nishinomiya, Hyogo, Japan" },
+          { name: "Tokyo Dome", query: "Tokyo Dome, Bunkyo, Tokyo, Japan" },
+          { name: "Stadio Jingu", query: "Meiji Jingu Stadium, Shinjuku, Tokyo, Japan" },
+          { name: "Stadio di Yokohama", query: "Yokohama Stadium, Yokohama, Japan" }
+        ],
+        faqs: [
+          { q: "Come ricevo i biglietti?", a: "Prenotiamo tramite canali ufficiali e scegliamo i posti più adatti a te: zona tifo, dietro casa base o un settore più tranquillo. Ti consegniamo i biglietti di persona o in formato digitale prima della partita." },
+          { q: "Cosa succede se la partita viene annullata per pioggia?", a: "Ti spieghiamo in anticipo le regole su rimborsi e recuperi e prepariamo un piano alternativo per la giornata: batting center al coperto, tour dei negozi o visita a un laboratorio." },
+          { q: "Devo parlare giapponese?", a: "No. Ti accompagniamo in inglese e possiamo assisterti anche in giapponese e italiano. Ti spieghiamo cori ed etichetta, così non ti sentirai mai perso." },
+          { q: "Dove ci incontriamo?", a: "Di solito in una stazione principale vicino allo stadio. Ti inviamo istruzioni chiare con foto e raggiungiamo lo stadio insieme." },
+          { q: "Quanto costa?", a: "Dipende dall'esperienza, dai biglietti e dal numero di persone. Dicci le date e cosa vorresti fare: ti invieremo un preventivo chiaro e senza impegno." },
+          { q: "Posso davvero giocare una partita amatoriale?", a: "Sì, se hai esperienza di gioco. Organizziamo la tua partecipazione come ospite in una squadra locale. L'attrezzatura può essere noleggiata." }
         ]
       }
     };
@@ -766,33 +1093,51 @@
       ).join("");
     }
 
-    /* プランのテンプレート描画（タイトル・概要は全幅、その下に画像＝左・タイムライン＝右） */
-    function renderPlans(list, imgLabel) {
+    /* プランのテンプレート描画（画像なし・タイムライン中心） */
+    function renderPlans(list) {
       return list.map(p =>
         '<div class="plan">' +
           '<h3>' + p.title + '</h3>' +
           '<p class="summary">' + p.summary + '</p>' +
-          '<div class="plan-grid">' +
-            '<div class="plan-media">' +
-              (p.img ? '<img src="' + p.img + '" alt="">' : imgLabel) +
-            '</div>' +
-            '<ul class="timeline">' +
-              p.steps.map(s => '<li><span class="t">' + s.t + '</span><span>' + s.d + '</span></li>').join("") +
-            '</ul>' +
-          '</div>' +
+          '<ul class="timeline">' +
+            p.steps.map(s => '<li><span class="t">' + s.t + '</span><span>' + s.d + '</span></li>').join("") +
+          '</ul>' +
         '</div>'
       ).join("");
     }
 
-    /* ナビゲーター（2名）の描画（photoLabel＝写真未設定時のプレースホルダ文言） */
-    function renderNavigators(list, photoLabel) {
+    /* ナビゲーターの描画（写真の代わりにイニシャル、プロフィールは箇条書き） */
+    function renderNavigators(list) {
       return list.map(n =>
         '<div class="nav-person">' +
-          '<div class="nav-photo">' +
-            (n.photo ? '<img src="' + n.photo + '" alt="' + n.name + '">' : photoLabel) +
+          '<div class="nav-head">' +
+            '<span class="nav-initial">' + n.name.slice(0, 1) + '</span>' +
+            '<span>' +
+              '<span class="nav-name">' + n.name + '</span>' +
+              '<span class="role">' + n.role + '</span>' +
+            '</span>' +
           '</div>' +
-          '<h3>' + n.name + '</h3>' +
-          '<p class="role">' + n.role + '</p>' +
+          '<ul class="nav-facts">' +
+            n.facts.map(f => '<li>' + f + '</li>').join("") +
+          '</ul>' +
+        '</div>'
+      ).join("");
+    }
+
+    /* 年間イベントカレンダーの描画（カテゴリごとに大会一覧） */
+    function renderEvents(list) {
+      return list.map(c =>
+        '<div class="event-cat">' +
+          '<h3 class="event-cat-title">' + c.cat + '</h3>' +
+          c.items.map(e =>
+            '<div class="event-row">' +
+              '<span class="event-date">' + e.date + '</span>' +
+              '<span>' +
+                '<span class="event-name">' + e.name + '</span>' +
+                (e.venue ? '<br><span class="event-venue">' + e.venue + '</span>' : '') +
+              '</span>' +
+            '</div>'
+          ).join("") +
         '</div>'
       ).join("");
     }
@@ -800,6 +1145,29 @@
     /* 単純なリスト（課題・メリット・実績）の描画 */
     function renderList(items) {
       return items.map(t => '<li>' + t + '</li>').join("");
+    }
+
+    /* FAQの描画（開閉式） */
+    function renderFaqs(list) {
+      return list.map(f =>
+        '<details><summary>' + f.q + '</summary><p>' + f.a + '</p></details>'
+      ).join("");
+    }
+
+    /* 球場マップ：タブを描画し、選択された球場の地図を表示する */
+    let currentVenue = 0;
+    function renderVenues(list) {
+      document.getElementById("venueTabs").innerHTML = list.map((v, i) =>
+        '<button type="button" class="' + (i === currentVenue ? "active" : "") +
+        '" onclick="selectVenue(' + i + ')">' + v.name + '</button>'
+      ).join("");
+      /* Google マップの埋め込み（APIキー不要の検索クエリ方式） */
+      document.getElementById("venueMap").src =
+        "https://www.google.com/maps?q=" + encodeURIComponent(list[currentVenue].query) + "&output=embed";
+    }
+    function selectVenue(i) {
+      currentVenue = i;
+      renderVenues(CONTENT[document.documentElement.lang].venues);
     }
 
     /* 言語切替：CONTENTを元に全要素を再描画する */
@@ -817,13 +1185,20 @@
       document.querySelectorAll("[data-html]").forEach(el => {
         el.innerHTML = T[el.dataset.html];
       });
+      /* セレクトボックスの選択肢 */
+      document.querySelectorAll("[data-select]").forEach(el => {
+        el.innerHTML = T[el.dataset.select].map(o => '<option>' + o + '</option>').join("");
+      });
       /* リスト系のテンプレート描画 */
       document.querySelector('[data-list="problems"]').innerHTML = renderList(T.problems);
       document.querySelector('[data-list="values"]').innerHTML = renderList(T.values);
       document.querySelector('[data-list="nav_points"]').innerHTML = renderList(T.nav_points);
       document.querySelector('[data-list="experiences"]').innerHTML = renderExperiences(T.experiences);
-      document.querySelector('[data-list="plans"]').innerHTML = renderPlans(T.plans, T.plan_img_label);
-      document.querySelector('[data-list="navigators"]').innerHTML = renderNavigators(T.navigators, T.ph_nav);
+      document.querySelector('[data-list="events"]').innerHTML = renderEvents(T.events);
+      document.querySelector('[data-list="plans"]').innerHTML = renderPlans(T.plans);
+      document.querySelector('[data-list="navigators"]').innerHTML = renderNavigators(T.navigators);
+      document.querySelector('[data-list="faqs"]').innerHTML = renderFaqs(T.faqs);
+      renderVenues(T.venues);
 
       /* 切替ボタンの選択状態 */
       document.querySelectorAll(".lang-toggle button").forEach(b => {
@@ -831,8 +1206,14 @@
       });
     }
 
-    /* 初期表示は英語（ターゲットは訪日外国人のため） */
-    setLang("en");
+    /* 初期表示：ブラウザの言語設定を判定（日本語→ja、イタリア語→it、それ以外→en） */
+    function detectLang() {
+      const nav = (navigator.language || "en").toLowerCase();
+      if (nav.startsWith("ja")) return "ja";
+      if (nav.startsWith("it")) return "it";
+      return "en";
+    }
+    setLang(detectLang());
   </script>
 
 </body>
