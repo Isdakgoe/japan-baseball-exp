@@ -75,7 +75,9 @@
     html[lang="it"] [data-it] { display: revert; }
 
     /* バージョン情報バー（規約に基づき最上部に常設） */
-    .version-bar {
+    /* 更新情報バー（ソース上には保持するがUIには表示しない） */
+    .version-bar { display: none; }
+    .version-bar-hidden {
       background: #0a1730;
       color: #c7d2e4;
       font-size: 12px;
@@ -212,26 +214,39 @@
     html[lang="ja"] .card h3 { text-transform: none; }
     .card p { margin: 10px 0 0; font-size: 14px; color: var(--muted); }
 
-    /* プラン */
+    /* プラン（横スクロールのカルーセル） */
+    .plans {
+      display: flex; gap: 16px; overflow-x: auto;
+      scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch;
+      padding-bottom: 10px;
+    }
     .plan {
+      flex: 0 0 calc(50% - 8px); max-width: 460px; scroll-snap-align: start;
       background: var(--paper-2); border: 1px solid var(--line);
       border-left: 5px solid var(--red); border-radius: var(--r);
-      padding: 22px; margin-bottom: 16px;
+      padding: 20px;
     }
-    .plan h3 { margin: 0 0 4px; color: var(--ink); font-size: 20px; }
-    .plan .summary { color: var(--muted); margin: 0 0 14px; font-size: 15px; }
+    .plan h3 { margin: 0 0 4px; color: var(--ink); font-size: 18px; }
+    .plan .summary { color: var(--muted); margin: 0 0 12px; font-size: 14px; }
     .timeline { list-style: none; margin: 0; padding: 0; }
     .timeline li {
-      display: grid; grid-template-columns: 64px 1fr; gap: 14px;
-      padding: 6px 0; align-items: start;
+      display: grid; grid-template-columns: 60px 1fr; gap: 12px;
+      padding: 5px 0; align-items: start; font-size: 14px;
     }
     .timeline .t { font-weight: 700; color: var(--red); font-variant-numeric: tabular-nums; }
+    /* スワイプ可能であることを示すヒント */
+    .swipe-hint { color: var(--muted); font-size: 13px; margin: 10px 0 0; }
 
-    /* 年間イベントカレンダー */
-    .events { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    /* 年間イベントカレンダー（横スクロールのカルーセル） */
+    .events {
+      display: flex; gap: 16px; overflow-x: auto;
+      scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch;
+      padding-bottom: 10px;
+    }
     .event-cat {
+      flex: 0 0 calc(50% - 8px); max-width: 460px; scroll-snap-align: start;
       background: var(--paper-2); border: 1px solid var(--line);
-      border-radius: var(--r); padding: 20px 22px;
+      border-radius: var(--r); padding: 18px 20px;
     }
     .event-cat-title {
       margin: 0 0 10px; font-size: 14px; font-weight: 700; letter-spacing: .08em;
@@ -249,9 +264,6 @@
     .events-note { color: var(--muted); font-size: 13px; margin: 16px 0 0; }
 
     /* ナビゲーター（常に横並び。3名以上は右スワイプのカルーセル） */
-    .nav-lead { max-width: 760px; margin: 0 0 16px; font-size: 17px; }
-    .nav-creds { margin: 0 0 22px; padding-left: 18px; }
-    .nav-creds li { margin-bottom: 6px; }
     .navigators {
       display: flex; gap: 16px; overflow-x: auto;
       scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch;
@@ -326,6 +338,19 @@
     .form-note { color: #93a3bd; font-size: 13px; margin: 10px 0 0; }
     .sns-label { color: #c7d2e4; font-size: 14px; margin: 0 0 12px; font-weight: 600; }
 
+    /* 興味のある体験：複数選択できるチップ */
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+    .chips label {
+      margin: 0; cursor: pointer;
+      border: 1px solid rgba(255,255,255,.25); border-radius: 999px;
+      padding: 8px 14px; font-size: 13px; color: #c7d2e4;
+      transition: background .15s ease, color .15s ease, border-color .15s ease;
+    }
+    .chips input { position: absolute; opacity: 0; width: 0; height: 0; }
+    .chips label:has(input:checked) {
+      background: var(--red); color: #fff; border-color: var(--red); font-weight: 700;
+    }
+
 
     /* お問い合わせ／SNS */
     .contact { background: var(--ink); color: var(--paper); text-align: center; }
@@ -367,18 +392,24 @@
       .cards { grid-template-columns: repeat(2, 1fr); }
     }
     @media (max-width: 560px) {
-      .hero { padding: 38px 0 42px; }
-      section.block { padding: 32px 0; }
-      .section-head { margin-bottom: 18px; }
+      .hero { padding: 32px 0 34px; }
+      section.block { padding: 26px 0; }
+      .section-head { margin-bottom: 14px; }
       .solve-grid { grid-template-columns: 1fr; }
-      .cards { grid-template-columns: 1fr; }
+      /* 体験カードは2列を維持して縦の長さを抑える */
+      .cards { grid-template-columns: 1fr 1fr; gap: 10px; }
+      .card { padding: 14px; }
+      .card .num { font-size: 26px; }
+      .card h3 { font-size: 15px; }
+      .card p { font-size: 13px; }
       .sns { grid-template-columns: 1fr 1fr; }
-      .timeline li { grid-template-columns: 56px 1fr; }
+      .timeline li { grid-template-columns: 52px 1fr; }
       .fab-cta { right: 14px; bottom: 14px; padding: 12px 18px; font-size: 14px; }
-      .events { grid-template-columns: 1fr; }
-      .event-row { grid-template-columns: 110px 1fr; }
+      /* カルーセルは1枚ずつ表示（横スワイプで移動） */
+      .plan, .event-cat, .nav-person { flex-basis: 86%; }
+      .event-row { grid-template-columns: 104px 1fr; }
       .lead-form { grid-template-columns: 1fr; }
-      .map-frame iframe { height: 280px; }
+      .map-frame iframe { height: 250px; }
       /* 3言語ボタンを収めるためヘッダーを軽く圧縮 */
       .brand { font-size: 16px; letter-spacing: .02em; }
       .lang-toggle button { padding: 6px 9px; font-size: 12px; }
@@ -488,7 +519,8 @@
           <p class="kicker" data-t="plan_kicker"></p>
           <h2 data-t="plan_title"></h2>
         </div>
-        <div data-list="plans"></div>
+        <div class="plans" data-list="plans"></div>
+        <p class="swipe-hint" data-t="swipe_hint"></p>
       </div>
     </section>
 
@@ -499,8 +531,6 @@
           <p class="kicker" data-t="nav_kicker"></p>
           <h2 data-t="nav_title"></h2>
         </div>
-        <p class="nav-lead" data-t="nav_closing"></p>
-        <ul class="nav-creds" data-list="nav_points"></ul>
         <div class="navigators" data-list="navigators"></div>
       </div>
     </section>
@@ -540,8 +570,18 @@
           <p data-t="contact_body"></p>
         </div>
 
-        <!-- 問い合わせフォーム（送信先はFormspree等のIDを設定して有効化） -->
-        <form class="lead-form" id="leadForm" action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
+        <!--
+          問い合わせフォーム（送信先：Formspree）
+          このエンドポイントURLは秘密鍵ではなく「送信先の住所」であり、公開前提の値。
+          静的サイトではブラウザがこのURLへ送信するため、.env等で隠すことはできない。
+          スパム対策はFormspree管理画面（reCAPTCHA・許可ドメイン制限）側で行う。
+        -->
+        <form class="lead-form" id="leadForm" action="https://formspree.io/f/xdaqoobp" method="POST">
+          <!-- 受信メールの件名を固定（Formspreeの予約フィールド） -->
+          <input type="hidden" name="_subject" value="Japan Baseball Experience — New enquiry">
+          <!-- ハニーポット：人間には見えず、ボットだけが入力する罠。入力があれば破棄される -->
+          <input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off">
+
           <div>
             <label for="f-name" data-t="form_name"></label>
             <input id="f-name" type="text" name="name" required>
@@ -550,17 +590,27 @@
             <label for="f-email" data-t="form_email"></label>
             <input id="f-email" type="email" name="email" required>
           </div>
+          <!-- 日程はカレンダー入力（開始〜終了） -->
           <div>
-            <label for="f-date" data-t="form_date"></label>
-            <input id="f-date" type="text" name="dates" placeholder="2026.08.10 - 08.14">
+            <label for="f-start" data-t="form_date_start"></label>
+            <input id="f-start" type="date" name="date_start">
+          </div>
+          <div>
+            <label for="f-end" data-t="form_date_end"></label>
+            <input id="f-end" type="date" name="date_end">
           </div>
           <div>
             <label for="f-people" data-t="form_people"></label>
             <input id="f-people" type="number" name="people" min="1" value="2">
           </div>
+          <div>
+            <label for="f-lang" data-t="form_lang"></label>
+            <select id="f-lang" name="language" data-select="form_lang_options"></select>
+          </div>
+          <!-- 興味のある体験（複数選択可） -->
           <div class="full">
-            <label for="f-interest" data-t="form_interest"></label>
-            <select id="f-interest" name="interest" data-select="form_interest_options"></select>
+            <label data-t="form_interest"></label>
+            <div class="chips" data-chips="form_interest_options"></div>
           </div>
           <div class="full">
             <label for="f-msg" data-t="form_message"></label>
@@ -599,7 +649,7 @@
     */
     const CONTENT = {
       en: {
-        version: "## Version-9 — 20260713 101500 更新 - 問い合わせフォーム/球場マップ/FAQを追加、OGP・favicon設定、ブラウザ言語の自動判定を実装、画像枠を削除しUI最適化、GOEプロフィールを追加",
+        version: "## Version-11 — 20260713 110000 更新 - フォームを日程カレンダー/言語選択/体験の複数選択に改善、プランとカレンダーを横カルーセル化、ナビゲーター名をYOSHIOに変更し総括文を削除、更新情報バーをUI非表示化、上下スクロール量を削減",
         hero_eyebrow: "Inbound baseball experiences in Japan",
         hero_title: 'FEEL JAPANESE <span class="accent">BASEBALL</span> FROM THE INSIDE',
         hero_lead: "Stadiums, sandlots, and the craft behind the game. A local who lives Japanese baseball guides you past the language barrier and straight into the real thing.",
@@ -651,9 +701,13 @@
         faq_title: "Questions we get a lot",
         form_name: "Name",
         form_email: "Email",
-        form_date: "Travel dates",
+        form_date_start: "Arrival date",
+        form_date_end: "Departure date",
         form_people: "Number of people",
-        form_interest: "What interests you most",
+        form_lang: "Preferred language",
+        form_lang_options: ["English", "日本語 (Japanese)", "Italiano (Italian)"],
+        swipe_hint: "→ Swipe to see more",
+        form_interest: "What interests you most (choose any)",
         form_interest_options: ["Pro baseball (NPB)", "High school baseball", "University baseball", "Corporate baseball", "Play in a sandlot game", "Gear shops & glove workshop", "Not sure yet — suggest me something"],
         form_message: "Anything else? (teams, budget, requests)",
         form_submit: "Send request",
@@ -661,7 +715,6 @@
         sns_label: "Prefer to chat? Reach us directly:",
         nav_kicker: "Your navigators",
         nav_title: "Guided by a true insider",
-        nav_closing: "From pro-level data analysis to the local sandlot, I'll take you one step deeper into Japanese baseball than anyone else can.",
         contact_kicker: "Get in touch",
         contact_title: "Let's plan your custom trip",
         contact_body: "Tell me your dates and what you'd love to experience, and I'll build a fully tailored plan. Reach out on whichever channel you prefer — in English, Japanese or Italian.",
@@ -721,14 +774,8 @@
             ]
           }
         ],
-        nav_points: [
-          "Pro baseball analyst (NPB): conditioning, injury prevention and strength specialist.",
-          "Sports data scientist: hands-on Statcast and tracking-data analysis with on-field feedback.",
-          "Athlete: national-team experience at world and continental championships.",
-          "Business: building sports data platforms and supporting international sports exchange."
-        ],
         navigators: [
-          { name: "2YOSHIO", role: "[ Role / specialty — edit here ]", facts: [
+          { name: "YOSHIO", role: "[ Role / specialty — edit here ]", facts: [
             "[ Background — edit here ]",
             "[ Baseball career — edit here ]",
             "[ Work / expertise — edit here ]",
@@ -758,9 +805,9 @@
         ]
       },
       ja: {
-        version: "## Version-9 — 20260713 101500 更新 - 問い合わせフォーム/球場マップ/FAQを追加、OGP・favicon設定、ブラウザ言語の自動判定を実装、画像枠を削除しUI最適化、GOEプロフィールを追加",
+        version: "## Version-11 — 20260713 110000 更新 - フォームを日程カレンダー/言語選択/体験の複数選択に改善、プランとカレンダーを横カルーセル化、ナビゲーター名をYOSHIOに変更し総括文を削除、更新情報バーをUI非表示化、上下スクロール量を削減",
         hero_eyebrow: "日本の野球を体感するインバウンド体験",
-        hero_title: '日本の<span class="accent">野球</span>を、内側から。',
+        hero_title: '日本独自の<span class="accent">野球</span>を、日本にて。',
         hero_lead: "スタジアム、草野球、そして道具を生む職人技。日本の野球を愛するナビゲーターが、言葉の壁を越えて「本物」へお連れします。",
         hero_cta1: "体験を相談する",
         hero_cta2: "体験メニューを見る",
@@ -810,9 +857,13 @@
         faq_title: "よくいただくご質問",
         form_name: "お名前",
         form_email: "メールアドレス",
-        form_date: "ご希望の日程",
+        form_date_start: "開始日",
+        form_date_end: "終了日",
         form_people: "人数",
-        form_interest: "特に興味のある体験",
+        form_lang: "ご希望の言語",
+        form_lang_options: ["English（英語）", "日本語", "Italiano（イタリア語）"],
+        swipe_hint: "→ スワイプで他のプランも見られます",
+        form_interest: "興味のある体験（複数選択可）",
         form_interest_options: ["プロ野球（NPB）", "高校野球", "大学野球", "社会人野球", "草野球に参加する", "野球専門店・グラブ工房", "まだ決めていない（提案してほしい）"],
         form_message: "その他ご要望（球団・予算など）",
         form_submit: "送信する",
@@ -820,7 +871,6 @@
         sns_label: "チャットがお好みの方はこちらから：",
         nav_kicker: "ナビゲーター",
         nav_title: "現場を知る本物が案内します",
-        nav_closing: "プロのデータ解析から草野球の現場まで。他では絶対に味わえない、一歩踏み込んだ日本の野球文化へお連れします。",
         contact_kicker: "お問い合わせ",
         contact_title: "オーダーメイドの旅を計画します",
         contact_body: "ご希望の日程と体験したい内容に合わせて、完全オーダーメイドの旅を計画します。お好みの媒体から、日本語・英語・イタリア語でお気軽にご連絡ください。",
@@ -880,14 +930,8 @@
             ]
           }
         ],
-        nav_points: [
-          "プロ野球アナリスト（NPB）：コンディショニング・怪我予防・身体強化の専門家。",
-          "スポーツデータサイエンティスト：Statcastや各種トラッキングデータの解析と現場フィードバックを実践。",
-          "アスリート：日本代表として世界大会・アジア大会への出場経験。",
-          "ビジネス運営：スポーツデータプラットフォームの開発、国際的なスポーツ交流支援。"
-        ],
         navigators: [
-          { name: "2YOSHIO", role: "【肩書き・専門をここに記載】", facts: [
+          { name: "YOSHIO", role: "【肩書き・専門をここに記載】", facts: [
             "【出身・拠点をここに記載】",
             "【野球歴をここに記載】",
             "【職務・専門をここに記載】",
@@ -917,7 +961,7 @@
         ]
       },
       it: {
-        version: "## Version-9 — 20260713 101500 更新 - 問い合わせフォーム/球場マップ/FAQを追加、OGP・favicon設定、ブラウザ言語の自動判定を実装、画像枠を削除しUI最適化、GOEプロフィールを追加",
+        version: "## Version-11 — 20260713 110000 更新 - フォームを日程カレンダー/言語選択/体験の複数選択に改善、プランとカレンダーを横カルーセル化、ナビゲーター名をYOSHIOに変更し総括文を削除、更新情報バーをUI非表示化、上下スクロール量を削減",
         hero_eyebrow: "Esperienze di baseball in Giappone per i visitatori",
         hero_title: 'VIVI IL <span class="accent">BASEBALL</span> GIAPPONESE DA DENTRO',
         hero_lead: "Stadi, campi di quartiere e l'artigianato dietro al gioco. Un esperto del posto che vive il baseball giapponese ti guida oltre la barriera linguistica, dritto nel cuore del gioco.",
@@ -969,9 +1013,13 @@
         faq_title: "Le domande più frequenti",
         form_name: "Nome",
         form_email: "Email",
-        form_date: "Date del viaggio",
+        form_date_start: "Data di arrivo",
+        form_date_end: "Data di partenza",
         form_people: "Numero di persone",
-        form_interest: "Cosa ti interessa di più",
+        form_lang: "Lingua preferita",
+        form_lang_options: ["English (Inglese)", "日本語 (Giapponese)", "Italiano"],
+        swipe_hint: "→ Scorri per vedere di più",
+        form_interest: "Cosa ti interessa (scelta multipla)",
         form_interest_options: ["Baseball pro (NPB)", "Baseball liceale", "Baseball universitario", "Baseball aziendale", "Giocare una partita amatoriale", "Negozi e laboratorio del guantone", "Non so ancora — consigliatemi voi"],
         form_message: "Altro? (squadre, budget, richieste)",
         form_submit: "Invia richiesta",
@@ -979,7 +1027,6 @@
         sns_label: "Preferisci scrivere? Contattaci qui:",
         nav_kicker: "I tuoi navigatori",
         nav_title: "Guidato da veri esperti del posto",
-        nav_closing: "Dall'analisi dati di livello professionistico fino ai campi di quartiere, ti porteremo un passo più dentro al baseball giapponese come nessun altro.",
         contact_kicker: "Contattaci",
         contact_title: "Pianifichiamo il tuo viaggio su misura",
         contact_body: "Dimmi le tue date e cosa ti piacerebbe vivere: creerò un programma completamente su misura. Scrivici sul canale che preferisci — in italiano, inglese o giapponese.",
@@ -1039,14 +1086,8 @@
             ]
           }
         ],
-        nav_points: [
-          "Analista di baseball professionistico (NPB): specialista in preparazione, prevenzione infortuni e potenziamento.",
-          "Data scientist sportivo: analisi pratica di Statcast e dati di tracciamento con riscontri sul campo.",
-          "Atleta: esperienza in nazionale a campionati mondiali e continentali.",
-          "Business: sviluppo di piattaforme di dati sportivi e supporto agli scambi sportivi internazionali."
-        ],
         navigators: [
-          { name: "2YOSHIO", role: "[ Ruolo / specialità — modifica qui ]", facts: [
+          { name: "YOSHIO", role: "[ Ruolo / specialità — modifica qui ]", facts: [
             "[ Origini / base — modifica qui ]",
             "[ Carriera nel baseball — modifica qui ]",
             "[ Lavoro / competenze — modifica qui ]",
@@ -1189,10 +1230,15 @@
       document.querySelectorAll("[data-select]").forEach(el => {
         el.innerHTML = T[el.dataset.select].map(o => '<option>' + o + '</option>').join("");
       });
+      /* 複数選択チップ（興味のある体験） */
+      document.querySelectorAll("[data-chips]").forEach(el => {
+        el.innerHTML = T[el.dataset.chips].map(o =>
+          '<label><input type="checkbox" name="interest" value="' + o + '">' + o + '</label>'
+        ).join("");
+      });
       /* リスト系のテンプレート描画 */
       document.querySelector('[data-list="problems"]').innerHTML = renderList(T.problems);
       document.querySelector('[data-list="values"]').innerHTML = renderList(T.values);
-      document.querySelector('[data-list="nav_points"]').innerHTML = renderList(T.nav_points);
       document.querySelector('[data-list="experiences"]').innerHTML = renderExperiences(T.experiences);
       document.querySelector('[data-list="events"]').innerHTML = renderEvents(T.events);
       document.querySelector('[data-list="plans"]').innerHTML = renderPlans(T.plans);
